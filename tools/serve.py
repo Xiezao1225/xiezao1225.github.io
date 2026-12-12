@@ -1,12 +1,21 @@
 #!/usr/bin/env python3
-"""支持 Range 请求的本地 HTTP 服务器，用于视频播放
+"""支持 Range 请求的本地 HTTP 服务器，用来看视频页。
+
+用法（在仓库根目录）：
+    python tools/serve.py            # 默认 8080
+    python tools/serve.py 9000       # 指定端口
+
+仓库根目录按脚本位置推算，所以在任何目录下调用都可以。
+"""
 import http.server
 import os
 import re
 import socketserver
+import sys
 
-PORT = 8080
-DIRECTORY = os.path.dirname(os.path.abspath(__file__))
+PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8080
+DIRECTORY = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 
 class RangeHandler(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
@@ -70,9 +79,10 @@ class RangeHandler(http.server.SimpleHTTPRequestHandler):
         else:
             super().do_HEAD()
 
+
 os.chdir(DIRECTORY)
 with socketserver.TCPServer(("", PORT), RangeHandler) as httpd:
     print(f"✅ 服务器已启动: http://localhost:{PORT}")
-    print(f"   视频页: http://localhost:{PORT}/anmuxi.html")
-    print(f"   首页:   http://localhost:{PORT}/index.html")
-    httpd.serve_forever()"""
+    print(f"   首页:   http://localhost:{PORT}/")
+    print(f"   视频页: http://localhost:{PORT}/apps/anmuxi.html")
+    httpd.serve_forever()

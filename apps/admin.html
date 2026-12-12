@@ -14,12 +14,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/board.css">
-<link rel="stylesheet" href="assets/css/admin.css">
-<link rel="stylesheet" href="assets/css/motion.css">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/board.css">
+<link rel="stylesheet" href="/assets/css/admin.css">
+<link rel="stylesheet" href="/assets/css/motion.css">
 <!-- 全站统一页头（与首页共用同一份实现） -->
-<link rel="stylesheet" href="assets/css/header.css">
+<link rel="stylesheet" href="/assets/css/header.css">
 
 <!-- 无 JS 时（motion.js 不会加 .in）不要让 .reveal 把内容藏起来 -->
 <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
@@ -51,7 +51,7 @@
 
 <header class="site-head" style="--head-w:min(1180px,94vw);--mark:#ffd23f">
   <div class="head-inner">
-    <a class="brand" href="index.html" aria-label="返回神人工业首页">
+    <a class="brand" href="/index.html" aria-label="返回神人工业首页">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="1.8" stroke-linecap="round">
           <rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
@@ -60,9 +60,9 @@
       <span class="brand-txt"><b>ADMIN</b><small>状态后台 · 神人工业</small></span>
     </a>
     <nav class="menu" id="menu" aria-label="站内导航">
-      <a href="index.html">// 主页</a>
-      <a href="status.html">// 公开状态页</a>
-      <a href="admin.html" class="active" aria-current="page">// 后台</a>
+      <a href="/index.html">// 主页</a>
+      <a href="/apps/status.html">// 公开状态页</a>
+      <a href="/apps/admin.html" class="active" aria-current="page">// 后台</a>
     </nav>
     <span class="live-chip" id="liveChip" title="同步方式"><i id="liveDot"></i><span id="liveTxt">正在连接…</span></span>
     <button class="burger" id="burger" type="button" aria-label="切换菜单" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -79,7 +79,7 @@
       <span>
         这是<b>后台页</b>，请不要把它当作状态页分享出去。别人打开也无所谓 ——
         权限由数据库的 RLS 策略核对邮箱，不是靠这页没有入口。
-        对外请用 <a href="status.html" id="previewLink" data-href="status.html">公开状态页</a>。
+        对外请用 <a href="/apps/status.html" id="previewLink" data-href="/apps/status.html">公开状态页</a>。
       </span>
     </div>
 
@@ -299,18 +299,18 @@
     <footer class="site-foot">
       <div class="foot-inner">
         <span>© 2026 <em>SHEN_REN Industry</em> · admin.html</span>
-        <span><a href="status.html">← 回到公开状态页</a></span>
+        <span><a href="/apps/status.html">← 回到公开状态页</a></span>
       </div>
     </footer>
 
   </div>
 </main>
 
-<script src="assets/js/status.config.js"></script>
-<script src="assets/js/status.core.js"></script>
-<script src="assets/js/board.js"></script>
-<script src="assets/js/ui.js"></script>
-<script src="assets/js/admin.js"></script>
-<script src="assets/js/motion.js"></script>
+<script src="/assets/js/status.config.js"></script>
+<script src="/assets/js/status.core.js"></script>
+<script src="/assets/js/board.js"></script>
+<script src="/assets/js/ui.js"></script>
+<script src="/assets/js/admin.js"></script>
+<script src="/assets/js/motion.js"></script>
 </body>
 </html>

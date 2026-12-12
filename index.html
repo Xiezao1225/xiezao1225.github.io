@@ -1,612 +1,94 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>神人工业 — 十六个席位</title>
-<meta name="description" content="神人工业：十六个字符构成的集体，4×4 分区，色相 51°–121°。Material Design 版。">
-<meta name="theme-color" content="#F9FAF2">
-<script>document.documentElement.classList.add("js");</script>
-<script>
-(function(){
-  try {
-    var saved = localStorage.getItem("sr-theme");
-    var sys = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    document.documentElement.dataset.theme = saved || sys;
-  } catch (e) {
-    document.documentElement.dataset.theme = "light";
-  }
-})();
-</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234A6600'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%23C7F17A'/%3E%3Ccircle cx='21' cy='21' r='3' fill='%23FFFFFF'/%3E%3C/svg%3E">
+<meta name="description" content="神人工业：十六个字符构成的集体，4×4 分区，色相 51°–121°。以 Material Design 3 重建。">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaee">
+<script src="/assets/js/theme.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23546524'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%23d7eb9b'/%3E%3Ccircle cx='21' cy='21' r='3' fill='%23fbfaee'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-/* ==========================================================================
-   Material 3 — tokens
-   Colour roles generated from the brand seed #B4E018 (CIELAB tones),
-   type scale / shape / elevation / motion / state per m3.material.io/styles
-   ========================================================================== */
-:root{
-  /* --- colour (light) --- */
-  --md-sys-color-primary:#51660A;
-  --md-sys-color-on-primary:#FFFFFF;
-  --md-sys-color-primary-container:#D9EB8E;
-  --md-sys-color-on-primary-container:#1A1E00;
-  --md-sys-color-secondary:#5C6146;
-  --md-sys-color-on-secondary:#FFFFFF;
-  --md-sys-color-secondary-container:#E1E5C7;
-  --md-sys-color-on-secondary-container:#1A1D01;
-  --md-sys-color-tertiary:#2A695A;
-  --md-sys-color-on-tertiary:#FFFFFF;
-  --md-sys-color-tertiary-container:#AFEFDE;
-  --md-sys-color-on-tertiary-container:#00201A;
-  --md-sys-color-error:#B3261E;
-  --md-sys-color-on-error:#FFFFFF;
-  --md-sys-color-error-container:#F9DEDC;
-  --md-sys-color-on-error-container:#410E0B;
-  --md-sys-color-surface:#F9FAF2;
-  --md-sys-color-on-surface:#1B1C17;
-  --md-sys-color-surface-variant:#E2E4D4;
-  --md-sys-color-on-surface-variant:#46483B;
-  --md-sys-color-outline:#76786B;
-  --md-sys-color-outline-variant:#C6C8B9;
-  --md-sys-color-surface-dim:#DADBD3;
-  --md-sys-color-surface-bright:#F9FAF2;
-  --md-sys-color-surface-container-lowest:#FFFFFF;
-  --md-sys-color-surface-container-low:#F3F4EC;
-  --md-sys-color-surface-container:#EDEEE7;
-  --md-sys-color-surface-container-high:#E8E9E1;
-  --md-sys-color-surface-container-highest:#E2E3DB;
-  --md-sys-color-inverse-surface:#30312B;
-  --md-sys-color-inverse-on-surface:#F0F1EA;
-  --md-sys-color-inverse-primary:#BCCF73;
-  --md-sys-color-scrim:#000000;
-  --md-sys-color-shadow:#000000;
-
-  /* --- shape --- */
-  --md-sys-shape-corner-none:0px;
-  --md-sys-shape-corner-extra-small:4px;
-  --md-sys-shape-corner-small:8px;
-  --md-sys-shape-corner-medium:12px;
-  --md-sys-shape-corner-large:16px;
-  --md-sys-shape-corner-extra-large:28px;
-  --md-sys-shape-corner-full:999px;
-
-  /* --- elevation --- */
-  --md-sys-elevation-0:none;
-  --md-sys-elevation-1:0 1px 2px rgba(0,0,0,.30),0 1px 3px 1px rgba(0,0,0,.15);
-  --md-sys-elevation-2:0 1px 2px rgba(0,0,0,.30),0 2px 6px 2px rgba(0,0,0,.15);
-  --md-sys-elevation-3:0 1px 3px rgba(0,0,0,.30),0 4px 8px 3px rgba(0,0,0,.15);
-  --md-sys-elevation-4:0 2px 3px rgba(0,0,0,.30),0 6px 10px 4px rgba(0,0,0,.15);
-  --md-sys-elevation-5:0 4px 4px rgba(0,0,0,.30),0 8px 12px 6px rgba(0,0,0,.15);
-
-  /* --- motion --- */
-  --md-sys-motion-easing-standard:cubic-bezier(.2,0,0,1);
-  --md-sys-motion-easing-emphasized:cubic-bezier(.05,.7,.1,1);
-  --md-sys-motion-duration-short2:100ms;
-  --md-sys-motion-duration-short4:200ms;
-  --md-sys-motion-duration-medium2:300ms;
-  --md-sys-motion-duration-long2:500ms;
-
-  /* --- state --- */
-  --md-sys-state-hover:8%;
-  --md-sys-state-focus:10%;
-  --md-sys-state-pressed:10%;
-
-  /* --- type --- */
-  --md-sys-typeface:"Roboto","Noto Sans SC","HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-  --md-sys-typeface-mono:"JetBrains Mono","Cascadia Mono",Consolas,ui-monospace,monospace;
-
-  --shell:1200px;
-  --gut:24px;
-  color-scheme:light;
-}
-
-[data-theme="dark"]{
-  --md-sys-color-primary:#BCCF73;
-  --md-sys-color-on-primary:#293500;
-  --md-sys-color-primary-container:#3B4D00;
-  --md-sys-color-on-primary-container:#D9EB8E;
-  --md-sys-color-secondary:#C5C9AB;
-  --md-sys-color-on-secondary:#2E331B;
-  --md-sys-color-secondary-container:#444930;
-  --md-sys-color-on-secondary-container:#E1E5C7;
-  --md-sys-color-tertiary:#93D3C2;
-  --md-sys-color-on-tertiary:#00382D;
-  --md-sys-color-tertiary-container:#0B5043;
-  --md-sys-color-on-tertiary-container:#AFEFDE;
-  --md-sys-color-error:#F2B8B5;
-  --md-sys-color-on-error:#601410;
-  --md-sys-color-error-container:#8C1D18;
-  --md-sys-color-on-error-container:#F9DEDC;
-  --md-sys-color-surface:#13140D;
-  --md-sys-color-on-surface:#E2E3DB;
-  --md-sys-color-surface-variant:#46483B;
-  --md-sys-color-on-surface-variant:#C6C8B9;
-  --md-sys-color-outline:#909284;
-  --md-sys-color-outline-variant:#46483B;
-  --md-sys-color-surface-dim:#13140D;
-  --md-sys-color-surface-bright:#393A34;
-  --md-sys-color-surface-container-lowest:#0E0F06;
-  --md-sys-color-surface-container-low:#1B1C17;
-  --md-sys-color-surface-container:#1F201B;
-  --md-sys-color-surface-container-high:#2A2A25;
-  --md-sys-color-surface-container-highest:#34352F;
-  --md-sys-color-inverse-surface:#E2E3DB;
-  --md-sys-color-inverse-on-surface:#30312B;
-  --md-sys-color-inverse-primary:#51660A;
-
-  --md-sys-elevation-1:0 1px 2px rgba(0,0,0,.55),0 1px 3px 1px rgba(0,0,0,.35);
-  --md-sys-elevation-2:0 1px 2px rgba(0,0,0,.55),0 2px 6px 2px rgba(0,0,0,.35);
-  --md-sys-elevation-3:0 1px 3px rgba(0,0,0,.55),0 4px 8px 3px rgba(0,0,0,.35);
-  --md-sys-elevation-4:0 2px 3px rgba(0,0,0,.55),0 6px 10px 4px rgba(0,0,0,.35);
-  --md-sys-elevation-5:0 4px 4px rgba(0,0,0,.55),0 8px 12px 6px rgba(0,0,0,.35);
-  color-scheme:dark;
-}
-
-/* ==========================================================================
-   base
-   ========================================================================== */
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:64px}
-body{
-  margin:0;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);
-  font-family:var(--md-sys-typeface);
-  font-size:16px;line-height:24px;letter-spacing:.5px;font-weight:400;
-  -webkit-font-smoothing:antialiased;overflow-x:clip;
-  transition:background-color var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard),
-             color var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard);
-}
-img{display:block;max-width:100%}
-a{color:var(--md-sys-color-primary);text-decoration:none}
-button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--md-sys-color-primary);outline-offset:2px;border-radius:4px}
-::selection{background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container)}
-
-/* ---- type scale ---- */
-.ts-display-large{font-size:57px;line-height:64px;letter-spacing:-.25px;font-weight:400}
-.ts-display-medium{font-size:45px;line-height:52px;letter-spacing:0;font-weight:400}
-.ts-display-small{font-size:36px;line-height:44px;letter-spacing:0;font-weight:400}
-.ts-headline-large{font-size:32px;line-height:40px;letter-spacing:0;font-weight:400}
-.ts-headline-medium{font-size:28px;line-height:36px;letter-spacing:0;font-weight:400}
-.ts-headline-small{font-size:24px;line-height:32px;letter-spacing:0;font-weight:400}
-.ts-title-large{font-size:22px;line-height:28px;letter-spacing:0;font-weight:400}
-.ts-title-medium{font-size:16px;line-height:24px;letter-spacing:.15px;font-weight:500}
-.ts-body-large{font-size:16px;line-height:24px;letter-spacing:.5px;font-weight:400}
-.ts-body-medium{font-size:14px;line-height:20px;letter-spacing:.25px;font-weight:400}
-.ts-body-small{font-size:12px;line-height:16px;letter-spacing:.4px;font-weight:400}
-.ts-label-large{font-size:14px;line-height:20px;letter-spacing:.1px;font-weight:500}
-.ts-label-medium{font-size:12px;line-height:16px;letter-spacing:.5px;font-weight:500}
-.ts-label-small{font-size:11px;line-height:16px;letter-spacing:.5px;font-weight:500}
-
-.shell{width:100%;max-width:var(--shell);margin-inline:auto;padding-inline:var(--gut);position:relative}
-
-/* ---- state layer ---- */
-.state{position:relative;isolation:isolate;overflow:hidden}
-.state::after{
-  content:"";position:absolute;inset:0;background:currentColor;opacity:0;
-  transition:opacity var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
-  pointer-events:none;z-index:1;
-}
-.state:hover::after{opacity:var(--md-sys-state-hover)}
-.state:focus-visible::after{opacity:var(--md-sys-state-focus)}
-.state:active::after{opacity:var(--md-sys-state-pressed)}
-
-/* ---- ripple ---- */
-.md-ripple{position:relative;overflow:hidden;isolation:isolate}
-.md-ripple>.ripple{
-  position:absolute;border-radius:50%;background:currentColor;opacity:.18;
-  transform:scale(0);animation:ripple var(--md-sys-motion-duration-long2) var(--md-sys-motion-easing-standard) forwards;
-  pointer-events:none;z-index:2;
-}
-@keyframes ripple{to{transform:scale(1);opacity:0}}
-
-/* ==========================================================================
-   top app bar
-   ========================================================================== */
-.appbar{
-  position:sticky;top:0;z-index:60;height:64px;
-  background:var(--md-sys-color-surface);
-  transition:background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
-             box-shadow var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
-}
-.appbar.scrolled{background:var(--md-sys-color-surface-container);box-shadow:var(--md-sys-elevation-2)}
-.appbar .row{display:flex;align-items:center;gap:4px;height:64px}
-.brand{display:flex;align-items:center;gap:12px;min-width:0;color:var(--md-sys-color-on-surface)}
-.brand .logo{
-  width:32px;height:32px;border-radius:var(--md-sys-shape-corner-small);
-  background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary);
-  display:grid;place-items:center;font-weight:500;font-size:15px;flex:none;
-}
-.brand .name{font-size:16px;line-height:24px;font-weight:500;letter-spacing:.15px;white-space:nowrap}
-
-.tabs{display:flex;gap:2px;margin-left:auto;height:48px;align-items:stretch}
-.tab{
-  appearance:none;border:0;background:transparent;color:var(--md-sys-color-on-surface-variant);
-  height:48px;padding:0 16px;border-radius:0;
-  font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px;
-  cursor:pointer;position:relative;
-  display:inline-flex;align-items:center;
-  transition:color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
-}
-.tab::before{
-  content:"";position:absolute;inset:0;background:currentColor;opacity:0;pointer-events:none;
-  transition:opacity var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
-}
-.tab:hover::before{opacity:var(--md-sys-state-hover)}
-.tab:active::before{opacity:var(--md-sys-state-pressed)}
-.tab:hover{color:var(--md-sys-color-on-surface)}
-.tab[aria-selected="true"]{color:var(--md-sys-color-primary)}
-.tab[aria-selected="true"]::after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
-  border-radius:3px 3px 0 0;background:var(--md-sys-color-primary);
-}
-.current{display:none}
-.icon-btn{
-  appearance:none;border:0;background:transparent;color:var(--md-sys-color-on-surface-variant);
-  width:40px;height:40px;border-radius:var(--md-sys-shape-corner-full);
-  display:grid;place-items:center;cursor:pointer;flex:none;
-  transition:color var(--md-sys-motion-duration-short4);
-}
-.icon-btn:hover{color:var(--md-sys-color-on-surface)}
-.ic-sun{display:none}
-[data-theme="dark"] .ic-sun{display:block}
-[data-theme="dark"] .ic-moon{display:none}
-
-@media (max-width:720px){
-  .tabs{display:none}
-  .appbar .current{
-    display:block;margin-left:auto;margin-right:4px;
-    font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px;
-    color:var(--md-sys-color-on-surface-variant);
-  }
-}
-
-/* ==========================================================================
-   buttons / chips
-   ========================================================================== */
-.btn{
-  appearance:none;border:0;height:40px;padding:0 24px;
-  border-radius:var(--md-sys-shape-corner-full);
-  font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px;
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  cursor:pointer;white-space:nowrap;
-  transition:box-shadow var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
-             background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
-}
-.btn.filled{background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary)}
-.btn.filled:hover{box-shadow:var(--md-sys-elevation-1)}
-.btn.tonal{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container)}
-.btn.outlined{
-  background:transparent;color:var(--md-sys-color-primary);
-  box-shadow:inset 0 0 0 1px var(--md-sys-color-outline);
-}
-.btn.outlined:hover{box-shadow:inset 0 0 0 1px var(--md-sys-color-outline)}
-.btn .ic{width:18px;height:18px}
-
-.chip{
-  display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;
-  border:1px solid var(--md-sys-color-outline-variant);
-  border-radius:var(--md-sys-shape-corner-small);
-  font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px;
-  color:var(--md-sys-color-on-surface-variant);
-  background:var(--md-sys-color-surface);
-}
-.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--md-sys-color-primary)}
-
-/* ==========================================================================
-   cards
-   ========================================================================== */
-.card-elevated{
-  background:var(--md-sys-color-surface-container-low);
-  border-radius:var(--md-sys-shape-corner-medium);
-  box-shadow:var(--md-sys-elevation-1);
-}
-.card-filled{
-  background:var(--md-sys-color-surface-container-highest);
-  border-radius:var(--md-sys-shape-corner-medium);
-}
-.card-outlined{
-  background:var(--md-sys-color-surface);
-  border:1px solid var(--md-sys-color-outline-variant);
-  border-radius:var(--md-sys-shape-corner-medium);
-}
-
-/* ==========================================================================
-   hero
-   ========================================================================== */
-.hero{padding:clamp(24px,4vw,48px) 0 clamp(16px,2.5vw,24px)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,48px);align-items:center}
-h1.hero-title{
-  margin:24px 0 0;
-  font-size:clamp(40px,5.4vw,57px);line-height:1.1;letter-spacing:-.25px;font-weight:500;
-}
-.hero-sub{margin:16px 0 0;font-size:clamp(20px,2.2vw,24px);line-height:32px;font-weight:400;color:var(--md-sys-color-on-surface)}
-.hero-body{margin:8px 0 0;max-width:56ch;font-size:16px;line-height:24px;letter-spacing:.5px;color:var(--md-sys-color-on-surface-variant)}
-.hero-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
-
-/* serial card */
-.serial-card{
-  background:var(--md-sys-color-surface-container);
-  border-radius:var(--md-sys-shape-corner-medium);
-  padding:24px;
-}
-.serial-card .cap{
-  display:flex;justify-content:space-between;gap:12px;
-  font-size:12px;line-height:16px;font-weight:500;letter-spacing:.5px;
-  color:var(--md-sys-color-on-surface-variant);
-}
-.serial{display:flex;flex-wrap:wrap;margin:16px 0 0;font-family:var(--md-sys-typeface-mono);font-weight:500;font-size:clamp(19px,2.2vw,26px);line-height:1.2}
-.serial .ch{color:oklch(45% .12 var(--h))}
-.serial .ch.caret{color:var(--md-sys-color-on-surface)}
-.serial-meta{
-  display:flex;justify-content:space-between;gap:12px;margin-top:16px;padding-top:12px;
-  border-top:1px solid var(--md-sys-color-outline-variant);
-  font-size:12px;line-height:16px;letter-spacing:.4px;color:var(--md-sys-color-on-surface-variant);
-}
-.serial-meta b{font-weight:500;color:var(--md-sys-color-on-surface)}
-
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:24px}
-.stat{background:var(--md-sys-color-surface-container);border-radius:var(--md-sys-shape-corner-medium);padding:16px}
-.stat b{display:block;font-size:32px;line-height:40px;font-weight:400;letter-spacing:0}
-.stat span{display:block;margin-top:2px;font-size:12px;line-height:16px;letter-spacing:.5px;color:var(--md-sys-color-on-surface-variant)}
-@media (max-width:960px){
-  .hero-grid{grid-template-columns:1fr}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-
-/* ==========================================================================
-   sections
-   ========================================================================== */
-.section{padding:clamp(32px,5vw,56px) 0;scroll-margin-top:64px}
-.section.on-surface-container{background:var(--md-sys-color-surface-container-low)}
-.sec-head{
-  display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
-  margin-bottom:clamp(16px,2.5vw,24px);flex-wrap:wrap;
-}
-.sec-head .label{
-  font-size:12px;line-height:16px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;
-  color:var(--md-sys-color-primary);margin-bottom:8px;
-}
-.sec-head h2{margin:0;font-size:clamp(26px,3vw,32px);line-height:1.25;font-weight:400;letter-spacing:0}
-.sec-head p{margin:0;max-width:44ch;font-size:14px;line-height:20px;letter-spacing:.25px;color:var(--md-sys-color-on-surface-variant)}
-
-/* board */
-.board-card{
-  background:var(--md-sys-color-surface-container-highest);
-  border-radius:var(--md-sys-shape-corner-medium);
-  padding:clamp(12px,2vw,20px);
-}
-.board-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px;flex-wrap:wrap}
-.board-head .t-label{font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px}
-.board-head .hint{color:var(--md-sys-color-on-surface-variant);font-size:12px;line-height:16px;letter-spacing:.4px}
-.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.cell{
-  appearance:none;border:0;text-align:left;cursor:pointer;
-  background:oklch(93% .055 var(--h));color:oklch(30% .08 var(--h));
-  border-radius:var(--md-sys-shape-corner-medium);
-  padding:12px;min-height:88px;
-  display:flex;flex-direction:column;justify-content:space-between;
-  transition:box-shadow var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
-}
-.cell .ch{font-family:var(--md-sys-typeface-mono);font-size:24px;line-height:1;font-weight:500}
-.cell .meta{display:flex;justify-content:space-between;gap:6px;font-family:var(--md-sys-typeface-mono);font-size:10.5px;line-height:14px;letter-spacing:.3px;opacity:.85}
-.cell.active{box-shadow:inset 0 0 0 2px oklch(45% .12 var(--h))}
-.readout{
-  margin-top:12px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--md-sys-color-on-surface) 18%,transparent);
-  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  font-size:13px;line-height:18px;letter-spacing:.3px;color:var(--md-sys-color-on-surface-variant);
-}
-.readout b{color:var(--md-sys-color-on-surface);font-weight:500}
-@media (max-width:560px){
-  .cell{min-height:72px;padding:10px}
-  .cell .ch{font-size:20px}
-  .cell .meta i{display:none}
-}
-
-/* seats */
-.seats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.seat{
-  background:var(--md-sys-color-surface-container-low);
-  border-radius:var(--md-sys-shape-corner-medium);
-  padding:16px;box-shadow:var(--md-sys-elevation-1);
-  transition:box-shadow var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
-}
-.seat:hover{box-shadow:var(--md-sys-elevation-2)}
-.seat .top{display:flex;align-items:center;gap:12px}
-.avatar{
-  width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;
-  font-family:var(--md-sys-typeface-mono);font-size:17px;font-weight:500;
-  background:oklch(90% .06 var(--h));color:oklch(30% .08 var(--h));
-}
-.seat .zone{font-family:var(--md-sys-typeface-mono);font-size:11px;line-height:16px;letter-spacing:.6px;color:var(--md-sys-color-on-surface-variant)}
-.seat h3{margin:2px 0 0;font-size:16px;line-height:24px;font-weight:500;letter-spacing:.15px}
-.seat p{margin:12px 0 0;font-size:14px;line-height:20px;letter-spacing:.25px;color:var(--md-sys-color-on-surface-variant)}
-@media (max-width:1100px){ .seats{grid-template-columns:repeat(3,minmax(0,1fr))} }
-@media (max-width:840px){ .seats{grid-template-columns:repeat(2,minmax(0,1fr))} }
-@media (max-width:480px){ .seats{grid-template-columns:1fr} }
-
-/* works */
-.rail{display:flex;gap:12px;overflow-x:auto;padding:4px 4px 16px;scroll-snap-type:x mandatory}
-.rail::-webkit-scrollbar{height:6px}
-.rail::-webkit-scrollbar-thumb{background:var(--md-sys-color-outline-variant);border-radius:3px}
-.work{
-  flex:0 0 clamp(240px,30vw,340px);scroll-snap-align:start;margin:0;
-  background:var(--md-sys-color-surface-container-low);
-  border-radius:var(--md-sys-shape-corner-medium);overflow:hidden;
-  box-shadow:var(--md-sys-elevation-1);
-}
-.work img{width:100%;height:200px;object-fit:contain;background:var(--md-sys-color-surface-container-high);padding:8px}
-.work .cap{
-  padding:12px 16px 16px;display:flex;justify-content:space-between;gap:8px;
-  font-size:12px;line-height:16px;letter-spacing:.4px;color:var(--md-sys-color-on-surface-variant);
-}
-.work .cap b{color:var(--md-sys-color-on-surface);font-weight:500}
-
-/* ==========================================================================
-   CTA
-   ========================================================================== */
-.cta{
-  background:var(--md-sys-color-inverse-surface);color:var(--md-sys-color-inverse-on-surface);
-  padding:clamp(40px,6vw,72px) 0 clamp(48px,7vw,80px);scroll-margin-top:64px;
-}
-.cta .cta-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
-.cta .label{font-size:12px;line-height:16px;letter-spacing:1.2px;text-transform:uppercase;color:var(--md-sys-color-inverse-primary);margin-bottom:8px;font-weight:500}
-.cta h2{margin:0;font-size:clamp(28px,3.2vw,32px);line-height:1.25;font-weight:400;color:var(--md-sys-color-inverse-on-surface)}
-.cta p{margin:12px 0 0;color:color-mix(in srgb,var(--md-sys-color-inverse-on-surface) 75%,transparent);max-width:44ch;font-size:16px;line-height:24px}
-
-.sheet{
-  background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);
-  border-radius:var(--md-sys-shape-corner-large);
-  padding:24px;box-shadow:var(--md-sys-elevation-2);
-}
-.sheet .sheet-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
-.sheet .sheet-head b{font-size:22px;line-height:28px;font-weight:400}
-.sheet .sheet-head span{font-family:var(--md-sys-typeface-mono);font-size:12px;line-height:16px;color:var(--md-sys-color-on-surface-variant)}
-
-.field{position:relative;margin-top:8px}
-.field input{
-  width:100%;height:56px;padding:20px 16px 6px;
-  border-radius:var(--md-sys-shape-corner-extra-small);
-  border:1px solid var(--md-sys-color-outline);
-  background:transparent;color:var(--md-sys-color-on-surface);
-  font-family:inherit;font-size:16px;letter-spacing:.5px;outline:none;
-  transition:border-color var(--md-sys-motion-duration-short2),
-             box-shadow var(--md-sys-motion-duration-short2);
-}
-.field input:focus{border-color:var(--md-sys-color-primary);box-shadow:inset 0 0 0 1px var(--md-sys-color-primary)}
-.field label{
-  position:absolute;left:16px;top:16px;font-size:16px;line-height:24px;
-  color:var(--md-sys-color-on-surface-variant);pointer-events:none;
-  background:var(--md-sys-color-surface);padding:0 4px;
-  transition:top var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard),
-             font-size var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard),
-             color var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
-}
-.field input:focus+label,
-.field input:not(:placeholder-shown)+label{top:-8px;font-size:12px;line-height:16px;letter-spacing:.4px;color:var(--md-sys-color-primary)}
-.field input:disabled{opacity:.75;border-style:dashed}
-
-.sheet .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
-.sheet .fine{margin:16px 0 0;font-size:12px;line-height:16px;letter-spacing:.3px;color:var(--md-sys-color-on-surface-variant)}
-@media (max-width:860px){ .cta .cta-grid{grid-template-columns:1fr} }
-
-/* snackbar */
-.snackbar{
-  position:fixed;left:50%;bottom:24px;transform:translate(-50%,120%);
-  background:var(--md-sys-color-inverse-surface);color:var(--md-sys-color-inverse-on-surface);
-  border-radius:var(--md-sys-shape-corner-extra-small);box-shadow:var(--md-sys-elevation-3);
-  padding:14px 16px;min-width:min(420px,calc(100vw - 48px));z-index:80;
-  display:flex;align-items:center;gap:16px;justify-content:space-between;
-  font-size:14px;line-height:20px;letter-spacing:.25px;visibility:hidden;
-  transition:transform var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-emphasized),
-             visibility 0s .2s;
-}
-.snackbar.show{transform:translate(-50%,0);visibility:visible;transition:transform var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-emphasized),visibility 0s}
-.snackbar b{color:var(--md-sys-color-inverse-primary);font-weight:500}
-
-/* FAB */
-.fab{
-  position:fixed;right:24px;bottom:24px;width:56px;height:56px;
-  border-radius:var(--md-sys-shape-corner-large);border:0;
-  background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container);
-  box-shadow:var(--md-sys-elevation-3);
-  display:grid;place-items:center;cursor:pointer;z-index:70;
-  opacity:0;transform:scale(.6);pointer-events:none;
-  transition:opacity var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
-             transform var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-emphasized),
-             box-shadow var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
-}
-.fab.show{opacity:1;transform:scale(1);pointer-events:auto}
-.fab:hover{box-shadow:var(--md-sys-elevation-4)}
-
-/* footer */
-footer{background:var(--md-sys-color-surface);padding:24px 0 32px;border-top:1px solid var(--md-sys-color-outline-variant)}
-.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--md-sys-color-on-surface-variant);font-size:12px;line-height:16px;letter-spacing:.4px}
-.foot a{color:var(--md-sys-color-primary);font-weight:500}
-
-/* entrance */
-html.js .rise{opacity:0;transform:translateY(8px)}
-html.js .rise.in{
-  opacity:1;transform:none;
-  transition:opacity var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard),
-             transform var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard);
-}
-
-/* dark-only tonal tweaks for hue tiles */
-[data-theme="dark"] .cell{background:oklch(30% .05 var(--h));color:oklch(88% .07 var(--h))}
-[data-theme="dark"] .cell.active{box-shadow:inset 0 0 0 2px oklch(72% .12 var(--h))}
-[data-theme="dark"] .avatar{background:oklch(34% .05 var(--h));color:oklch(88% .07 var(--h))}
-[data-theme="dark"] .serial .ch{color:oklch(80% .12 var(--h))}
-
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
-  html{scroll-behavior:auto}
-  html.js .rise{opacity:1;transform:none}
-}
-
-@media print{
-  .appbar,.fab,.snackbar,.rail{display:none!important}
-  .cta{background:#fff;color:#000}
-}
-
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/home.css">
 </head>
 <body>
 
-<header class="appbar" id="appbar">
-  <div class="shell row">
-    <a class="brand" href="#top" aria-label="神人工业 首页">
-      <span class="logo" aria-hidden="true">神</span>
-      <span class="name">神人工业</span>
-    </a>
-    <span class="current" id="currentTab">图纸</span>
-    <nav class="tabs" aria-label="页面章节">
-      <button class="tab" data-target="board" aria-selected="true">图纸</button>
-      <button class="tab" data-target="seats" aria-selected="false">席位</button>
-      <button class="tab" data-target="works" aria-selected="false">底片</button>
-      <button class="tab" data-target="join" aria-selected="false">接入</button>
-    </nav>
-    <button class="icon-btn state md-ripple" id="themeBtn" aria-label="切换为暗色" title="切换明暗">
-      <svg class="ic-moon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.64-.11 2.4-.32-2.9-1.18-4.9-4.02-4.9-7.18 0-3.16 2-6 4.9-7.18C13.64 3.11 12.83 3 12 3Z"/></svg>
-      <svg class="ic-sun" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM11 1h2v3h-2V1Zm0 19h2v3h-2v-3ZM1 11h3v2H1v-2Zm19 0h3v2h-3v-2ZM3.5 4.9 4.9 3.5l2.1 2.1-1.4 1.4-2.1-2.1Zm13.5 13.5 1.4-1.4 2.1 2.1-1.4 1.4-2.1-2.1Zm2.1-13.5 2.1 2.1-1.4 1.4-2.1-2.1 1.4-1.4ZM4.9 19.1l2.1-2.1 1.4 1.4-2.1 2.1-1.4-1.4Z"/></svg>
-    </button>
-    <button class="icon-btn state md-ripple" id="printBtn" aria-label="打印本页" title="打印">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 8H5a3 3 0 0 0-3 3v6h4v4h12v-4h4v-6a3 3 0 0 0-3-3Zm-1 11H6v-4h12v4Zm1-6a1 1 0 1 1 0-2 1 1 0 0 1 0 2ZM17 3H7v4h10V3Z"/></svg>
-    </button>
-  </div>
-</header>
+<a class="skip-link" href="#main">跳到主要内容</a>
 
-<main id="top">
-  <!-- ============ hero ============ -->
-  <section class="hero">
-    <div class="shell hero-grid">
+<div class="chrome" id="chrome">
+  <header class="appbar">
+    <div class="shell appbar__row">
+      <a class="brand" href="#top" aria-label="神人工业 首页">
+        <span class="brand__mark" aria-hidden="true">神</span>
+        <span class="brand__text">
+          <span class="brand__name">神人工业</span>
+          <span class="brand__meta">SM-8943 · MATERIAL 3</span>
+        </span>
+      </a>
+      <div class="appbar__actions">
+        <button class="icon-btn state" id="themeBtn" aria-label="切换为暗色主题" title="切换明暗">
+          <span class="icon ic-moon" data-icon="dark_mode" aria-hidden="true"></span>
+          <span class="icon ic-sun" data-icon="light_mode" aria-hidden="true"></span>
+        </button>
+        <button class="icon-btn state" id="printBtn" aria-label="打印本页" title="打印">
+          <span class="icon" data-icon="print" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="tabsbar">
+    <div class="shell tabsbar__row">
+      <nav class="tabs" aria-label="页面章节">
+        <a class="tab" href="#board" data-target="board" aria-current="true"><span class="tab__index">01</span>图纸</a>
+        <a class="tab" href="#seats" data-target="seats" aria-current="false"><span class="tab__index">02</span>席位</a>
+        <a class="tab" href="#works" data-target="works" aria-current="false"><span class="tab__index">03</span>底片</a>
+        <a class="tab" href="#join" data-target="join" aria-current="false"><span class="tab__index">04</span>接入</a>
+      </nav>
+      <span class="tabsbar__hint" aria-hidden="true">TONAL SPOT · #B4E018</span>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+  <!-- ============================ hero ============================ -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="shell hero__grid">
       <div>
-        <span class="chip"><span class="dot" aria-hidden="true"></span>SM-8943 · 第 1 页 · 16 席</span>
-        <h1 class="hero-title">神人工业</h1>
-        <p class="hero-sub">我们把一串乱码，建成了厂。</p>
-        <p class="hero-body">序列号 <b>uyq894tycmjxd3V:</b> 不是口令，是蓝图。十六个字符铺满 4×4 个分区，码位对 360 取余全落在 51° 到 121° 之间——安全黄到通电绿。</p>
-        <div class="hero-actions">
-          <a class="btn state filled md-ripple" href="#seats">看十六席
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4l-1.4 1.4L16.2 11H4v2h12.2l-5.6 5.6L12 20l8-8Z"/></svg>
+        <span class="chip"><span class="chip__dot" aria-hidden="true"></span>SM-8943 · 第 1 页 · 16 席</span>
+        <h1 class="hero__title" id="hero-title">神人工业</h1>
+        <p class="hero__sub">我们把一串乱码，建成了厂。</p>
+        <p class="hero__body">序列号 <code class="inline-code">uyq894tycmjxd3V:</code> 不是口令，是蓝图。十六个字符铺满 4×4 个分区，码位对 360 取余全部落在 51° 到 121° 之间——安全黄到通电绿。</p>
+        <div class="hero__actions">
+          <a class="button button--filled state" href="#seats">
+            看十六席
+            <span class="icon icon--sm" data-icon="arrow_forward" aria-hidden="true"></span>
           </a>
-          <a class="btn state outlined md-ripple" href="#join">接入 D4</a>
+          <a class="button button--outlined state" href="#join">接入 D4</a>
         </div>
       </div>
 
-      <aside class="serial-card" aria-label="序列号">
-        <div class="cap"><span>SERIAL / 序列号</span><span>Σ 1482</span></div>
-        <div class="serial" aria-label="u y q 8 9 4 t y c m j x d 3 V 冒号">
-          <span class="ch" style="--h:117">u</span><span class="ch" style="--h:121">y</span><span class="ch" style="--h:113">q</span><span class="ch" style="--h:56">8</span><span class="ch" style="--h:57">9</span><span class="ch" style="--h:52">4</span><span class="ch" style="--h:116">t</span><span class="ch" style="--h:121">y</span><span class="ch" style="--h:99">c</span><span class="ch" style="--h:109">m</span><span class="ch" style="--h:106">j</span><span class="ch" style="--h:120">x</span><span class="ch" style="--h:100">d</span><span class="ch" style="--h:51">3</span><span class="ch" style="--h:86">V</span><span class="ch caret" style="--h:58">:</span>
+      <aside class="serial-panel reveal" aria-label="序列号">
+        <div class="serial-panel__head">
+          <span>SERIAL / 序列号</span>
+          <span>Σ 1482</span>
         </div>
-        <div class="serial-meta"><span>SM-8943 · 1:100</span><b>51° → 121°</b></div>
+        <div class="serial-panel__chars" role="img" aria-label="u y q 8 9 4 t y c m j x d 3 V 冒号">
+          <span class="sch" style="--t55:#7f8a20">u</span><span class="sch" style="--t55:#798c27">y</span><span class="sch" style="--t55:#858919">q</span><span class="sch" style="--t55:#c26f26">8</span><span class="sch" style="--t55:#c16f24">9</span><span class="sch" style="--t55:#c46d2d">4</span><span class="sch" style="--t55:#818a1f">t</span><span class="sch" style="--t55:#798c27">y</span><span class="sch" style="--t55:#988300">c</span><span class="sch" style="--t55:#8b8712">m</span><span class="sch" style="--t55:#8f860c">j</span><span class="sch" style="--t55:#7b8b25">x</span><span class="sch" style="--t55:#978301">d</span><span class="sch" style="--t55:#c46d2e">3</span><span class="sch" style="--t55:#a77d00">V</span><span class="sch sch--caret" style="--t55:#c07023">:</span>
+        </div>
+        <div class="serial-panel__meta">
+          <span>SM-8943 · 1:100</span>
+          <b>51° → 121°</b>
+        </div>
       </aside>
     </div>
 
     <div class="shell">
-      <div class="stats">
+      <div class="stats reveal" aria-label="序列号统计">
         <div class="stat"><b>16</b><span>席位</span></div>
         <div class="stat"><b>4</b><span>事业部</span></div>
         <div class="stat"><b>70°</b><span>色相跨度</span></div>
@@ -615,281 +97,240 @@ html.js .rise.in{
     </div>
   </section>
 
-  <!-- ============ board ============ -->
-  <section class="section on-surface-container" id="board">
+  <!-- ============================ board ============================ -->
+  <section class="section" id="board" aria-labelledby="board-title">
     <div class="shell">
-      <div class="sec-head">
+      <div class="section__head">
         <div>
-          <div class="label">01 / 图纸</div>
-          <h2>十六个字符，四个分区</h2>
+          <span class="eyebrow">01 / 图纸</span>
+          <h2 id="board-title">十六个字符，四个分区</h2>
         </div>
         <p>4×4 不是排版决定，是字符数说了算。每一格一个工位，一个代号。</p>
       </div>
 
-      <div class="board-card rise">
-        <div class="board-head">
-          <div class="t-label">分区 A–D × 1–4</div>
-          <div class="hint">悬停或聚焦任一格读取码位</div>
+      <div class="board-panel reveal">
+        <div class="board-panel__head">
+          <span class="t">分区 A–D × 1–4</span>
+          <span class="hint">悬停、聚焦或按方向键读取码位</span>
         </div>
-        <div class="board" id="boardGrid">
-          <button class="cell state" style="--h:117" data-zone="A1" data-title="主结构"><span class="ch">u</span><span class="meta"><b>A1</b><i>U+0075</i><em>117°</em></span></button>
-          <button class="cell state" style="--h:121" data-zone="A2" data-title="立面"><span class="ch">y</span><span class="meta"><b>A2</b><i>U+0079</i><em>121°</em></span></button>
-          <button class="cell state" style="--h:113" data-zone="A3" data-title="地基"><span class="ch">q</span><span class="meta"><b>A3</b><i>U+0071</i><em>113°</em></span></button>
-          <button class="cell state" style="--h:56" data-zone="A4" data-title="放样"><span class="ch">8</span><span class="meta"><b>A4</b><i>U+0038</i><em>56°</em></span></button>
-          <button class="cell state" style="--h:57" data-zone="B1" data-title="母线"><span class="ch">9</span><span class="meta"><b>B1</b><i>U+0039</i><em>57°</em></span></button>
-          <button class="cell state" style="--h:52" data-zone="B2" data-title="回路"><span class="ch">4</span><span class="meta"><b>B2</b><i>U+0034</i><em>52°</em></span></button>
-          <button class="cell state" style="--h:116" data-zone="B3" data-title="传动"><span class="ch">t</span><span class="meta"><b>B3</b><i>U+0074</i><em>116°</em></span></button>
-          <button class="cell state" style="--h:121" data-zone="B4" data-title="配电"><span class="ch">y</span><span class="meta"><b>B4</b><i>U+0079</i><em>121°</em></span></button>
-          <button class="cell state" style="--h:99" data-zone="C1" data-title="传送"><span class="ch">c</span><span class="meta"><b>C1</b><i>U+0063</i><em>99°</em></span></button>
-          <button class="cell state" style="--h:109" data-zone="C2" data-title="仓储"><span class="ch">m</span><span class="meta"><b>C2</b><i>U+006D</i><em>109°</em></span></button>
-          <button class="cell state" style="--h:106" data-zone="C3" data-title="调度"><span class="ch">j</span><span class="meta"><b>C3</b><i>U+006A</i><em>106°</em></span></button>
-          <button class="cell state" style="--h:120" data-zone="C4" data-title="计量"><span class="ch">x</span><span class="meta"><b>C4</b><i>U+0078</i><em>120°</em></span></button>
-          <button class="cell state" style="--h:100" data-zone="D1" data-title="蒸汽"><span class="ch">d</span><span class="meta"><b>D1</b><i>U+0064</i><em>100°</em></span></button>
-          <button class="cell state" style="--h:51" data-zone="D2" data-title="电压"><span class="ch">3</span><span class="meta"><b>D2</b><i>U+0033</i><em>51°</em></span></button>
-          <button class="cell state" style="--h:86" data-zone="D3" data-title="主控"><span class="ch">V</span><span class="meta"><b>D3</b><i>U+0056</i><em>86°</em></span></button>
-          <button class="cell state" style="--h:58" data-zone="D4" data-title="待命"><span class="ch">:</span><span class="meta"><b>D4</b><i>U+003A</i><em>58°</em></span></button>
+        <div class="board" id="boardGrid" role="group" aria-label="十六格分区图">
+          <button class="cell" aria-pressed="false" data-zone="A1" data-title="主结构" data-code="U+0075" data-hue="117" style="--tile-l:#deeb77;--ink-l:#444b00;--tile-d:#444b00;--tile-ink-d:#deeb77">
+            <span class="cell__zone">A1</span><span class="cell__glyph">u</span><span class="cell__foot"><span class="cell__title">主结构</span><span class="cell__hue">117°</span></span>
+          </button>
+          <button class="cell" aria-pressed="false" data-zone="A2" data-title="立面" data-code="U+0079" data-hue="121" style="--tile-l:#d7ed7c;--ink-l:#3f4c00;--tile-d:#3f4c00;--tile-ink-d:#d7ed7c">
+            <span class="cell__zone">A2</span><span class="cell__glyph">y</span><span class="cell__foot"><span class="cell__title">立面</span><span class="cell__hue">121°</span></span>
+          </button>
+          <button class="cell" aria-pressed="false" data-zone="A3" data-title="地基" data-code="U+0071" data-hue="113" style="--tile-l:#e5e972;--ink-l:#484a00;--tile-d:#484a00;--tile-ink-d:#e5e972">
+            <span class="cell__zone">A3</span><span class="cell__glyph">q</span><span class="cell__foot"><span class="cell__title">地基</span><span class="cell__hue">113°</span></span>
+          </button>
+          <button class="cell" aria-pressed="false" data-zone="A4" data-title="放样" data-code="U+0038" data-hue="56" style="--tile-l:#ffe3d1;--ink-l:#6f3800;--tile-d:#6f3800;--tile-ink-d:#ffdcc4">
+            <span class="cell__zone">A4</span><span class="cell__glyph">8</span><span class="cell__foot"><span class="cell__title">放样</span><span class="cell__hue">56°</span></span>
+          </button>
+
+          <button class="cell" aria-pressed="false" data-zone="B1" data-title="母线" data-code="U+0039" data-hue="57" style="--tile-l:#ffe3d0;--ink-l:#6f3900;--tile-d:#6f3900;--tile-ink-d:#ffdcc4">
+            <span class="cell__zone">B1</span><span class="cell__glyph">9</span><span class="cell__foot"><span class="cell__title">母线</span><span class="cell__hue">57°</span></span>
+          </button>
+          <button class="cell" aria-pressed="false" data-zone="B2" data-title="回路" data-code="U+0034" data-hue="52" style="--tile-l:#ffe3d3;--ink-l:#733600;--tile-d:#733600;--tile-ink-d:#ffdbc7">
+            <span class="cell__zone">B2</span><span class="cell__glyph">4</span><span class="cell__foot"><span class="cell__title">回路</span><span class="cell__hue">52°</span></span>
+          </button>
+          <button class="cell" aria-pressed="false" data-zone="B3" data-title="传动" data-code="U+0074" data-hue="116" style="--tile-l:#e0eb75;--ink-l:#454b00;--tile-d:#454b00;--tile-ink-d:#e0eb75">
+            <span class="cell__zone">B3</span><span class="cell__glyph">t</span><span class="cell__foot"><span class="cell__title">传动</span><span class="cell__hue">116°</span></span>
+          </button>
+          <button class="cell" aria-pressed="false" data-zone="B4" data-title="配电" data-code="U+0079" data-hue="121" style="--tile-l:#d7ed7c;--ink-l:#3f4c00;--tile-d:#3f4c00;--tile-ink-d:#d7ed7c">
+            <span class="cell__zone">B4</span><span class="cell__glyph">y</span><span class="cell__foot"><span class="cell__title">配电</span><span class="cell__hue">121°</span></span>
+          </button>
+
+          <button class="cell" aria-pressed="false" data-zone="C1" data-title="传送" data-code="U+0063" data-hue="99" style="--tile-l:#fde265;--ink-l:#534600;--tile-d:#534600;--tile-ink-d:#fde265">
+            <span class="cell__zone">C1</span><span class="cell__glyph">c</span><span class="cell__foot"><span class="cell__title">传送</span><span class="cell__hue">99°</span></span>
+          </button>
+          <button class="cell" aria-pressed="false" data-zone="C2" data-title="仓储" data-code="U+006D" data-hue="109" style="--tile-l:#ece76d;--ink-l:#4b4900;--tile-d:#4b4900;--tile-ink-d:#ece76d">
+            <span class="cell__zone">C2</span><span class="cell__glyph">m</span><span class="cell__foot"><span class="cell__title">仓储</span><span class="cell__hue">109°</span></span>
+          </button>
+          <button class="cell" aria-pressed="false" data-zone="C3" data-title="调度" data-code="U+006A" data-hue="106" style="--tile-l:#f1e66a;--ink-l:#4d4800;--tile-d:#4d4800;--tile-ink-d:#f1e66a">
+            <span class="cell__zone">C3</span><span class="cell__glyph">j</span><span class="cell__foot"><span class="cell__title">调度</span><span class="cell__hue">106°</span></span>
+          </button>
+          <button class="cell" aria-pressed="false" data-zone="C4" data-title="计量" data-code="U+0078" data-hue="120" style="--tile-l:#d9ec7b;--ink-l:#404c00;--tile-d:#404c00;--tile-ink-d:#d9ec7b">
+            <span class="cell__zone">C4</span><span class="cell__glyph">x</span><span class="cell__foot"><span class="cell__title">计量</span><span class="cell__hue">120°</span></span>
+          </button>
+
+          <button class="cell" aria-pressed="false" data-zone="D1" data-title="蒸汽" data-code="U+0064" data-hue="100" style="--tile-l:#fbe365;--ink-l:#524700;--tile-d:#524700;--tile-ink-d:#fbe365">
+            <span class="cell__zone">D1</span><span class="cell__glyph">d</span><span class="cell__foot"><span class="cell__title">蒸汽</span><span class="cell__hue">100°</span></span>
+          </button>
+          <button class="cell" aria-pressed="false" data-zone="D2" data-title="电压" data-code="U+0033" data-hue="51" style="--tile-l:#ffe3d3;--ink-l:#743500;--tile-d:#743500;--tile-ink-d:#ffdbc8">
+            <span class="cell__zone">D2</span><span class="cell__glyph">3</span><span class="cell__foot"><span class="cell__title">电压</span><span class="cell__hue">51°</span></span>
+          </button>
+          <button class="cell" aria-pressed="false" data-zone="D3" data-title="主控" data-code="U+0056" data-hue="86" style="--tile-l:#ffdf9e;--ink-l:#5b4300;--tile-d:#5b4300;--tile-ink-d:#ffdf9e">
+            <span class="cell__zone">D3</span><span class="cell__glyph">V</span><span class="cell__foot"><span class="cell__title">主控</span><span class="cell__hue">86°</span></span>
+          </button>
+          <button class="cell" aria-pressed="false" data-zone="D4" data-title="待命" data-code="U+003A" data-hue="58" style="--tile-l:#ffe3d0;--ink-l:#6e3900;--tile-d:#6e3900;--tile-ink-d:#ffdcc3">
+            <span class="cell__zone">D4</span><span class="cell__glyph">:</span><span class="cell__foot"><span class="cell__title">待命</span><span class="cell__hue">58°</span></span>
+          </button>
         </div>
         <div class="readout" id="readout" aria-live="polite">
-          <span><b>D4</b> · : · U+003A · D4 待命</span><span>58°</span>
+          <span><b>D4</b> · : · U+003A · 待命</span>
+          <span class="readout__hue">58°</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ seats ============ -->
-  <section class="section" id="seats">
+  <!-- ============================ seats ============================ -->
+  <section class="section section--tint" id="seats" aria-labelledby="seats-title">
     <div class="shell">
-      <div class="sec-head">
+      <div class="section__head">
         <div>
-          <div class="label">02 / 席位</div>
-          <h2>十六个席位</h2>
+          <span class="eyebrow">02 / 席位</span>
+          <h2 id="seats-title">十六个席位</h2>
         </div>
         <p>四个事业部，每个四席。代号即工号，颜色即分区。</p>
       </div>
 
       <div class="seats">
-        <article class="seat rise" style="--h:117"><div class="top"><span class="avatar">u</span><div><span class="zone">A1</span><h3>主结构</h3></div></div><p>塔体与钢架。承重优先于好看。</p></article>
-        <article class="seat rise" style="--h:121"><div class="top"><span class="avatar">y</span><div><span class="zone">A2</span><h3>立面</h3></div></div><p>幕墙与开窗。一张图改九版。</p></article>
-        <article class="seat rise" style="--h:113"><div class="top"><span class="avatar">q</span><div><span class="zone">A3</span><h3>地基</h3></div></div><p>桩基与荷载。看不见的那部分。</p></article>
-        <article class="seat rise" style="--h:56"><div class="top"><span class="avatar">8</span><div><span class="zone">A4</span><h3>放样</h3></div></div><p>1:1 对位。差一格就重来。</p></article>
+        <article class="seat reveal" style="--i:0;--tile-l:#deeb77;--ink-l:#444b00;--tile-d:#444b00;--tile-ink-d:#deeb77"><div class="seat__top"><span class="avatar" aria-hidden="true">u</span><div class="seat__id"><span class="seat__zone">A1</span><h3 class="seat__name">主结构</h3></div></div><p class="seat__desc">塔体与钢架。承重优先于好看。</p></article>
+        <article class="seat reveal" style="--i:1;--tile-l:#d7ed7c;--ink-l:#3f4c00;--tile-d:#3f4c00;--tile-ink-d:#d7ed7c"><div class="seat__top"><span class="avatar" aria-hidden="true">y</span><div class="seat__id"><span class="seat__zone">A2</span><h3 class="seat__name">立面</h3></div></div><p class="seat__desc">幕墙与开窗。一张图改九版。</p></article>
+        <article class="seat reveal" style="--i:2;--tile-l:#e5e972;--ink-l:#484a00;--tile-d:#484a00;--tile-ink-d:#e5e972"><div class="seat__top"><span class="avatar" aria-hidden="true">q</span><div class="seat__id"><span class="seat__zone">A3</span><h3 class="seat__name">地基</h3></div></div><p class="seat__desc">桩基与荷载。看不见的那部分。</p></article>
+        <article class="seat reveal" style="--i:3;--tile-l:#ffe3d1;--ink-l:#6f3800;--tile-d:#6f3800;--tile-ink-d:#ffdcc4"><div class="seat__top"><span class="avatar" aria-hidden="true">8</span><div class="seat__id"><span class="seat__zone">A4</span><h3 class="seat__name">放样</h3></div></div><p class="seat__desc">1:1 对位。差一格就重来。</p></article>
 
-        <article class="seat rise" style="--h:57"><div class="top"><span class="avatar">9</span><div><span class="zone">B1</span><h3>母线</h3></div></div><p>分级配电。LV / MV / HV。</p></article>
-        <article class="seat rise" style="--h:52"><div class="top"><span class="avatar">4</span><div><span class="zone">B2</span><h3>回路</h3></div></div><p>逻辑与时序。少一根就停。</p></article>
-        <article class="seat rise" style="--h:116"><div class="top"><span class="avatar">t</span><div><span class="zone">B3</span><h3>传动</h3></div></div><p>齿轮、皮带、轴。转起来别抖。</p></article>
-        <article class="seat rise" style="--h:121"><div class="top"><span class="avatar">y</span><div><span class="zone">B4</span><h3>配电</h3></div></div><p>分区供电。与 A2 共用代号。</p></article>
+        <article class="seat reveal" style="--i:4;--tile-l:#ffe3d0;--ink-l:#6f3900;--tile-d:#6f3900;--tile-ink-d:#ffdcc4"><div class="seat__top"><span class="avatar" aria-hidden="true">9</span><div class="seat__id"><span class="seat__zone">B1</span><h3 class="seat__name">母线</h3></div></div><p class="seat__desc">分级配电。LV / MV / HV。</p></article>
+        <article class="seat reveal" style="--i:5;--tile-l:#ffe3d3;--ink-l:#733600;--tile-d:#733600;--tile-ink-d:#ffdbc7"><div class="seat__top"><span class="avatar" aria-hidden="true">4</span><div class="seat__id"><span class="seat__zone">B2</span><h3 class="seat__name">回路</h3></div></div><p class="seat__desc">逻辑与时序。少一根就停。</p></article>
+        <article class="seat reveal" style="--i:6;--tile-l:#e0eb75;--ink-l:#454b00;--tile-d:#454b00;--tile-ink-d:#e0eb75"><div class="seat__top"><span class="avatar" aria-hidden="true">t</span><div class="seat__id"><span class="seat__zone">B3</span><h3 class="seat__name">传动</h3></div></div><p class="seat__desc">齿轮、皮带、轴。转起来别抖。</p></article>
+        <article class="seat reveal" style="--i:7;--tile-l:#d7ed7c;--ink-l:#3f4c00;--tile-d:#3f4c00;--tile-ink-d:#d7ed7c"><div class="seat__top"><span class="avatar" aria-hidden="true">y</span><div class="seat__id"><span class="seat__zone">B4</span><h3 class="seat__name">配电</h3></div></div><p class="seat__desc">分区供电。与 A2 共用代号。</p></article>
 
-        <article class="seat rise" style="--h:99"><div class="top"><span class="avatar">c</span><div><span class="zone">C1</span><h3>传送</h3></div></div><p>分拣与路由。别堵在弯道。</p></article>
-        <article class="seat rise" style="--h:109"><div class="top"><span class="avatar">m</span><div><span class="zone">C2</span><h3>仓储</h3></div></div><p>立体货架。先算库存再签收。</p></article>
-        <article class="seat rise" style="--h:106"><div class="top"><span class="avatar">j</span><div><span class="zone">C3</span><h3>调度</h3></div></div><p>车流与编组。错峰会死锁。</p></article>
-        <article class="seat rise" style="--h:120"><div class="top"><span class="avatar">x</span><div><span class="zone">C4</span><h3>计量</h3></div></div><p>称重与计数。账要对得上。</p></article>
+        <article class="seat reveal" style="--i:8;--tile-l:#fde265;--ink-l:#534600;--tile-d:#534600;--tile-ink-d:#fde265"><div class="seat__top"><span class="avatar" aria-hidden="true">c</span><div class="seat__id"><span class="seat__zone">C1</span><h3 class="seat__name">传送</h3></div></div><p class="seat__desc">分拣与路由。别堵在弯道。</p></article>
+        <article class="seat reveal" style="--i:9;--tile-l:#ece76d;--ink-l:#4b4900;--tile-d:#4b4900;--tile-ink-d:#ece76d"><div class="seat__top"><span class="avatar" aria-hidden="true">m</span><div class="seat__id"><span class="seat__zone">C2</span><h3 class="seat__name">仓储</h3></div></div><p class="seat__desc">立体货架。先算库存再签收。</p></article>
+        <article class="seat reveal" style="--i:10;--tile-l:#f1e66a;--ink-l:#4d4800;--tile-d:#4d4800;--tile-ink-d:#f1e66a"><div class="seat__top"><span class="avatar" aria-hidden="true">j</span><div class="seat__id"><span class="seat__zone">C3</span><h3 class="seat__name">调度</h3></div></div><p class="seat__desc">车流与编组。错峰会死锁。</p></article>
+        <article class="seat reveal" style="--i:11;--tile-l:#d9ec7b;--ink-l:#404c00;--tile-d:#404c00;--tile-ink-d:#d9ec7b"><div class="seat__top"><span class="avatar" aria-hidden="true">x</span><div class="seat__id"><span class="seat__zone">C4</span><h3 class="seat__name">计量</h3></div></div><p class="seat__desc">称重与计数。账要对得上。</p></article>
 
-        <article class="seat rise" style="--h:100"><div class="top"><span class="avatar">d</span><div><span class="zone">D1</span><h3>蒸汽</h3></div></div><p>锅炉与管网。压力表不说谎。</p></article>
-        <article class="seat rise" style="--h:51"><div class="top"><span class="avatar">3</span><div><span class="zone">D2</span><h3>电压</h3></div></div><p>三级切换。3V 是信号，不是蛮力。</p></article>
-        <article class="seat rise" style="--h:86"><div class="top"><span class="avatar">V</span><div><span class="zone">D3</span><h3>主控</h3></div></div><p>中控室。全串唯一的大写。</p></article>
-        <article class="seat rise" style="--h:58;border-style:dashed"><div class="top"><span class="avatar">:</span><div><span class="zone">D4</span><h3>待命</h3></div></div><p>输入位。空着，等下一条指令。</p></article>
+        <article class="seat reveal" style="--i:12;--tile-l:#fbe365;--ink-l:#524700;--tile-d:#524700;--tile-ink-d:#fbe365"><div class="seat__top"><span class="avatar" aria-hidden="true">d</span><div class="seat__id"><span class="seat__zone">D1</span><h3 class="seat__name">蒸汽</h3></div></div><p class="seat__desc">锅炉与管网。压力表不说谎。</p></article>
+        <article class="seat reveal" style="--i:13;--tile-l:#ffe3d3;--ink-l:#743500;--tile-d:#743500;--tile-ink-d:#ffdbc8"><div class="seat__top"><span class="avatar" aria-hidden="true">3</span><div class="seat__id"><span class="seat__zone">D2</span><h3 class="seat__name">电压</h3></div></div><p class="seat__desc">三级切换。3V 是信号，不是蛮力。</p></article>
+        <article class="seat reveal" style="--i:14;--tile-l:#ffdf9e;--ink-l:#5b4300;--tile-d:#5b4300;--tile-ink-d:#ffdf9e"><div class="seat__top"><span class="avatar" aria-hidden="true">V</span><div class="seat__id"><span class="seat__zone">D3</span><h3 class="seat__name">主控</h3></div></div><p class="seat__desc">中控室。全串唯一的大写。</p></article>
+        <article class="seat seat--open reveal" style="--i:15"><div class="seat__top"><span class="avatar" aria-hidden="true">:</span><div class="seat__id"><span class="seat__zone">D4</span><h3 class="seat__name">待命</h3></div></div><p class="seat__desc">输入位。空着，等下一条指令。</p></article>
       </div>
     </div>
   </section>
 
-  <!-- ============ works ============ -->
-  <section class="section on-surface-container" id="works">
+  <!-- ============================ works ============================ -->
+  <section class="section" id="works" aria-labelledby="works-title">
     <div class="shell">
-      <div class="sec-head">
+      <div class="section__head">
         <div>
-          <div class="label">03 / 底片</div>
-          <h2>厂还在那儿</h2>
+          <span class="eyebrow">03 / 底片</span>
+          <h2 id="works-title">厂还在那儿</h2>
         </div>
-        <p>四张底片，横向滑。</p>
+        <p>四张底片，记录还没封顶的那几个月。</p>
       </div>
 
-      <div class="rail">
-        <figure class="work"><img src="assets/shenren/street.webp" alt="总装街区：厂房、绿化与架空连廊" width="1800" height="1112" loading="lazy"><figcaption class="cap"><b>总装街区</b><span>1800×1112</span></figcaption></figure>
-        <figure class="work"><img src="assets/shenren/tower.webp" alt="主控塔：灰色石材与橙色构件" width="971" height="932" loading="lazy"><figcaption class="cap"><b>主控塔</b><span>971×932</span></figcaption></figure>
-        <figure class="work"><img src="assets/shenren/gantry.webp" alt="门架塔：顶部桁架与橙色腰线" width="1400" height="936" loading="lazy"><figcaption class="cap"><b>门架塔</b><span>1400×936</span></figcaption></figure>
-        <figure class="work"><img src="assets/shenren/site.webp" alt="施工记录：未完工的塔体与架体" width="1400" height="705" loading="lazy"><figcaption class="cap"><b>施工记录</b><span>1400×705</span></figcaption></figure>
+      <div class="rail-head">
+        <span class="rail-head__hint">横向滑动 · 01 / 04</span>
+        <div class="rail-controls">
+          <button class="icon-btn state" id="railPrev" aria-label="上一张底片">
+            <span class="icon" data-icon="arrow_back" aria-hidden="true"></span>
+          </button>
+          <button class="icon-btn state" id="railNext" aria-label="下一张底片">
+            <span class="icon" data-icon="arrow_forward" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="rail" id="workRail">
+        <figure class="work reveal" style="--i:0">
+          <div class="work__media"><img src="/assets/shenren/street.webp" alt="总装街区：厂房、绿化与架空连廊" width="1800" height="1112" loading="lazy"></div>
+          <figcaption class="work__cap">
+            <div><b>总装街区</b><span>STREET · 1800×1112</span></div>
+            <span class="work__no">01</span>
+          </figcaption>
+        </figure>
+        <figure class="work reveal" style="--i:1">
+          <div class="work__media"><img src="/assets/shenren/tower.webp" alt="主控塔：灰色石材与橙色构件" width="971" height="932" loading="lazy"></div>
+          <figcaption class="work__cap">
+            <div><b>主控塔</b><span>TOWER · 971×932</span></div>
+            <span class="work__no">02</span>
+          </figcaption>
+        </figure>
+        <figure class="work reveal" style="--i:2">
+          <div class="work__media"><img src="/assets/shenren/gantry.webp" alt="门架塔：顶部桁架与橙色腰线" width="1400" height="936" loading="lazy"></div>
+          <figcaption class="work__cap">
+            <div><b>门架塔</b><span>GANTRY · 1400×936</span></div>
+            <span class="work__no">03</span>
+          </figcaption>
+        </figure>
+        <figure class="work reveal" style="--i:3">
+          <div class="work__media"><img src="/assets/shenren/site.webp" alt="施工记录：未完工的塔体与架体" width="1400" height="705" loading="lazy"></div>
+          <figcaption class="work__cap">
+            <div><b>施工记录</b><span>SITE · 1400×705</span></div>
+            <span class="work__no">04</span>
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <!-- ============ CTA ============ -->
-  <section class="cta" id="join">
-    <div class="shell cta-grid">
+  <!-- ============================ join ============================ -->
+  <section class="cta" id="join" aria-labelledby="join-title">
+    <div class="shell cta__grid">
       <div>
-        <div class="label">04 / 接入</div>
-        <h2>位置 D4 空着</h2>
-        <p>整串序列只有一个冒号，它排在最后，后面什么都没有。写一个代号，十六格就满了。</p>
+        <span class="eyebrow eyebrow--inverse">04 / 接入</span>
+        <h2 id="join-title">位置 D4 空着</h2>
+        <p class="cta__body">整串序列只有一个冒号，它排在最后，后面什么都没有。写一个代号，十六格就满了。</p>
+        <div class="cta__chips">
+          <span class="chip chip--mono"><span class="chip__dot" aria-hidden="true"></span>15 / 16 已占</span>
+          <span class="chip chip--mono">1 个冒号</span>
+        </div>
       </div>
 
-      <form class="sheet" id="sign" autocomplete="off">
-        <div class="sheet-head"><b>签约单</b><span>D4</span></div>
+      <form class="join-card" id="sign" autocomplete="off">
+        <div class="join-card__head">
+          <div>
+            <h3>签约单</h3>
+            <p>位置 D4 · 待命</p>
+          </div>
+          <span class="badge" aria-hidden="true">D4</span>
+        </div>
         <div class="field">
-          <input id="code" name="code" maxlength="16" placeholder=" " spellcheck="false" aria-label="输入你的代号">
+          <input id="code" name="code" maxlength="16" placeholder=" " spellcheck="false" aria-label="输入你的代号" aria-describedby="fine">
           <label for="code">代号</label>
         </div>
-        <div class="actions">
-          <button class="btn state outlined md-ripple" type="button" id="clearBtn">清空</button>
-          <button class="btn state filled md-ripple" type="submit">写上</button>
+        <p class="field__support" id="fine">未占用 · 尚未登记</p>
+        <div class="join-card__actions">
+          <button class="button button--text state" type="button" id="clearBtn">清空</button>
+          <button class="button button--filled state" type="submit">写上</button>
         </div>
-        <p class="fine" id="fine">未占用 · 尚未登记</p>
       </form>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="shell foot">
-    <span>© 2026 神人工业 · SM-8943</span>
-    <span>上一版：<a href="index-2026-11-27.html">自定义版 2026-11-27</a> · <a href="index-2026-11.html">旧首页</a></span>
+<footer class="footer">
+  <div class="shell footer__row">
+    <span class="footer__meta">© 2026 神人工业 · SM-8943 · MATERIAL 3</span>
+    <span class="footer__links">
+      <a href="/archive/index-2026-11-27.html">自定义版 2026-11-27</a>
+      <a href="/archive/index-2026-11.html">旧首页</a>
+      <a href="#top">回到顶部</a>
+    </span>
   </div>
 </footer>
 
-<button class="fab state md-ripple" id="fab" aria-label="回到顶部" title="回到顶部">
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4l-8 8 1.4 1.4L11 7.8V20h2V7.8l5.6 5.6L20 12Z"/></svg>
+<!-- navigation bar · compact layout (M3 adaptive navigation) -->
+<nav class="nav-bar" aria-label="主要导航">
+  <ul class="nav-bar__list">
+    <li><button class="nav-item state" type="button" data-target="board" aria-current="true"><span class="nav-item__indicator"><span class="icon" data-icon="grid_view" aria-hidden="true"></span></span><span class="nav-item__label">图纸</span></button></li>
+    <li><button class="nav-item state" type="button" data-target="seats" aria-current="false"><span class="nav-item__indicator"><span class="icon" data-icon="groups" aria-hidden="true"></span></span><span class="nav-item__label">席位</span></button></li>
+    <li><button class="nav-item state" type="button" data-target="works" aria-current="false"><span class="nav-item__indicator"><span class="icon" data-icon="photo_library" aria-hidden="true"></span></span><span class="nav-item__label">底片</span></button></li>
+    <li><button class="nav-item state" type="button" data-target="join" aria-current="false"><span class="nav-item__indicator"><span class="icon" data-icon="edit_square" aria-hidden="true"></span></span><span class="nav-item__label">接入</span></button></li>
+  </ul>
+</nav>
+
+<button class="fab state" id="fab" aria-label="回到顶部">
+  <span class="icon" data-icon="keyboard_arrow_up" aria-hidden="true"></span>
+  <span>顶部</span>
 </button>
 
-<div class="snackbar" id="snackbar" role="status" aria-live="polite"><span id="snackText">已登记</span><b>OK</b></div>
+<div class="snackbar" id="snackbar" role="status" aria-live="polite">
+  <span id="snackText">已登记</span>
+  <button class="snackbar__action state" type="button" id="snackAction">关闭</button>
+</div>
 
-<script>
-(function(){
-  "use strict";
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* ripple */
-  document.addEventListener("pointerdown", function(e){
-    var host = e.target.closest ? e.target.closest(".md-ripple") : null;
-    if (!host || reduced) return;
-    var r = host.getBoundingClientRect();
-    var size = Math.max(r.width, r.height) * 2.2;
-    var s = document.createElement("span");
-    s.className = "ripple";
-    s.style.width = s.style.height = size + "px";
-    s.style.left = (e.clientX - r.left - size / 2) + "px";
-    s.style.top = (e.clientY - r.top - size / 2) + "px";
-    host.appendChild(s);
-    s.addEventListener("animationend", function(){ s.remove(); });
-  });
-
-  /* app bar + fab */
-  var bar = document.getElementById("appbar");
-  var fab = document.getElementById("fab");
-  var joinEl = document.getElementById("join");
-  function onScroll(){
-    var y = window.scrollY;
-    bar.classList.toggle("scrolled", y > 8);
-    var nearJoin = joinEl ? joinEl.getBoundingClientRect().top < window.innerHeight - 80 : false;
-    fab.classList.toggle("show", y > 600 && !nearJoin);
-    var first = document.getElementById("board");
-    if (first && y < first.offsetTop - 160) setTab("board");
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-  fab.addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }); });
-
-  /* tabs */
-  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
-  var currentTab = document.getElementById("currentTab");
-  var TAB_NAME = { board: "图纸", seats: "席位", works: "底片", join: "接入" };
-  function setTab(id){ if (!tabs || !tabs.length) return;
-    tabs.forEach(function(t){ t.setAttribute("aria-selected", t.getAttribute("data-target") === id ? "true" : "false"); });
-    if (currentTab && TAB_NAME[id]) currentTab.textContent = TAB_NAME[id];
-  }
-  tabs.forEach(function(t){
-    t.addEventListener("click", function(){
-      var el = document.getElementById(t.getAttribute("data-target"));
-      if (el) el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
-      setTab(t.getAttribute("data-target"));
-    });
-  });
-  var spy = ["board","seats","works","join"].map(function(id){ return document.getElementById(id); }).filter(Boolean);
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if (e.isIntersecting) setTab(e.target.id); });
-    }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
-    spy.forEach(function(s){ io.observe(s); });
-  }
-
-  /* board readout */
-  var readout = document.getElementById("readout");
-  Array.prototype.forEach.call(document.querySelectorAll(".cell"), function(cell){
-    function show(){
-      var zone = cell.getAttribute("data-zone");
-      var title = cell.getAttribute("data-title");
-      var ch = cell.querySelector(".ch").textContent;
-      var code = cell.querySelector(".meta i").textContent;
-      var hue = getComputedStyle(cell).getPropertyValue("--h").trim();
-      readout.innerHTML = "<span><b>" + zone + "</b> · " + ch + " · " + code + " · " + zone + " " + title + "</span><span>" + hue + "°</span>";
-      Array.prototype.forEach.call(document.querySelectorAll(".cell.active"), function(c){ c.classList.remove("active"); });
-      cell.classList.add("active");
-    }
-    cell.addEventListener("mouseenter", show);
-    cell.addEventListener("focus", show);
-  });
-
-  /* rise */
-  var rises = document.querySelectorAll(".rise");
-  if ("IntersectionObserver" in window && !reduced) {
-    var io2 = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io2.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: .06 });
-    Array.prototype.forEach.call(rises, function(el){ io2.observe(el); });
-  } else {
-    Array.prototype.forEach.call(rises, function(el){ el.classList.add("in"); });
-  }
-
-  /* sign */
-  var form = document.getElementById("sign");
-  var code = document.getElementById("code");
-  var fine = document.getElementById("fine");
-  var snack = document.getElementById("snackbar");
-  var snackText = document.getElementById("snackText");
-  var signed = false, snackTimer = null;
-
-  function toast(msg){
-    snackText.textContent = msg;
-    snack.classList.add("show");
-    clearTimeout(snackTimer);
-    snackTimer = setTimeout(function(){ snack.classList.remove("show"); }, 4000);
-  }
-
-  form.addEventListener("submit", function(e){
-    e.preventDefault();
-    if (signed) return;
-    var v = (code.value || "").trim().slice(0, 16);
-    if (!v) { code.focus(); fine.textContent = "还需要至少 1 个字符"; return; }
-    signed = true;
-    code.value = v;
-    code.disabled = true;
-    form.classList.add("done");
-    fine.textContent = "ACK · D4 已登记 · " + v + " · 十六格已满";
-    toast("已登记 · " + v);
-  });
-
-  document.getElementById("clearBtn").addEventListener("click", function(){
-    if (signed) return;
-    code.value = "";
-    code.focus();
-    fine.textContent = "未占用 · 尚未登记";
-  });
-
-  document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
-
-  /* theme */
-  var themeBtn = document.getElementById("themeBtn");
-  var themeMeta = document.querySelector('meta[name="theme-color"]');
-  function applyTheme(t, persist){
-    document.documentElement.dataset.theme = t;
-    if (themeMeta) themeMeta.setAttribute("content", t === "dark" ? "#13140D" : "#F9FAF2");
-    if (themeBtn) themeBtn.setAttribute("aria-label", t === "dark" ? "切换为亮色" : "切换为暗色");
-    if (persist) { try { localStorage.setItem("sr-theme", t); } catch (e) {} }
-  }
-  if (themeBtn) {
-    applyTheme(document.documentElement.dataset.theme || "light", false);
-    themeBtn.addEventListener("click", function(){
-      var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-      applyTheme(next, true);
-    });
-  }
-})();
-</script>
+<script src="/assets/js/home.js"></script>
 </body>
 </html>

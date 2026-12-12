@@ -13,15 +13,15 @@
 <title>SHEN_REN Industry | 神人工业</title>
 
 <!-- 设计 token：全站唯一来源（颜色 / 字体 / 缓动 + 全局重置） -->
-<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/tokens.css">
 <!-- 全站共享动效层（滚动揭示 / 指针光斑 / 页头收缩 / 进度条 / 跨页转场） -->
-<link rel="stylesheet" href="assets/css/motion.css">
+<link rel="stylesheet" href="/assets/css/motion.css">
 <!-- 全站统一页头（首页 / 人物档案 / 状态 / 后台 四页共用） -->
-<link rel="stylesheet" href="assets/css/header.css">
+<link rel="stylesheet" href="/assets/css/header.css">
 <!-- 液态玻璃：卡片表面的折射（assets/js/liquid-glass.js 生成贴图） -->
-<link rel="stylesheet" href="assets/css/liquid-glass.css">
+<link rel="stylesheet" href="/assets/css/liquid-glass.css">
 <!-- 彩蛋：1% 概率出现的"跟着鼠标的玻璃卡 + 红圈"（assets/js/cursor-egg.js） -->
-<link rel="stylesheet" href="assets/css/cursor-egg.css">
+<link rel="stylesheet" href="/assets/css/cursor-egg.css">
 
 <!-- 无 JS 时放行首屏：否则 #loader 的遮罩和 .reveal 的 opacity:0 会把整页锁死 -->
 <noscript><style>
@@ -1160,7 +1160,7 @@ body.ready .hero-zh{
 <!-- ============ 导航 ============ -->
 <header class="site-head" id="siteHead">
   <div class="head-inner">
-    <a class="brand" href="index.html" aria-label="神人工业 首页">
+    <a class="brand" href="/index.html" aria-label="神人工业 首页">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 100 100"><path d="M58 8 L24 56 h20 l-7 36 36-52H52z" fill="#00f2ff"/></svg>
       </span>
@@ -1174,11 +1174,11 @@ body.ready .hero-zh{
       <a href="#dossiers">// 通缉令</a>
       <a href="#architects">// 架构师</a>
       <a href="#team">// 团队</a>
-      <a href="status.html">// 状态</a>
-      <a href="profile.html">// 人物档案</a>
+      <a href="/apps/status.html">// 状态</a>
+      <a href="/apps/profile.html">// 人物档案</a>
       <a href="#contact">// 联系</a>
     </nav>
-    <a class="btn-cta" href="profile.html">进入档案库 →</a>
+    <a class="btn-cta" href="/apps/profile.html">进入档案库 →</a>
     <button class="burger" id="burger" type="button" aria-label="切换菜单" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -1193,7 +1193,7 @@ body.ready .hero-zh{
       <p class="hero-zh">神 人 工 业</p>
       <p class="type-line mono" id="typeLine" data-fallback="// 这么强？！？" aria-label="这么强？！？"></p>
       <div class="hero-actions">
-        <a class="btn solid" href="profile.html">
+        <a class="btn solid" href="/apps/profile.html">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
           进入人物档案
         </a>
@@ -1201,7 +1201,7 @@ body.ready .hero-zh{
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17h.01"/></svg>
           查看通缉令
         </a>
-        <a class="btn orange" href="anmuxi.html">
+        <a class="btn orange" href="/apps/anmuxi.html">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg>
           安慕希超燃
         </a>
@@ -1233,7 +1233,7 @@ body.ready .hero-zh{
       <p>四个已开源的子系统。所有链路均已加密，点击即完成握手。</p>
     </div>
     <div class="portals" data-stagger>
-      <a class="portal reveal" data-tilt href="profile.html" style="--c:#00f2ff">
+      <a class="portal reveal" data-tilt href="/apps/profile.html" style="--c:#00f2ff">
         <span class="portal-ico"><svg viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 13h6M12 10v6"/></svg></span>
         <h3>人物档案库</h3>
         <p>全部成员的权限等级、代号、技能标签与在职履历，支持按身份筛选。</p>
@@ -1245,7 +1245,7 @@ body.ready .hero-zh{
         <p>实时同步的目标档案：罪名、悬赏状态与威胁评级，含一条已复活记录。</p>
         <span class="portal-meta"><span>#dossiers</span><em>SCAN</em></span>
       </a>
-      <a class="portal reveal" data-tilt href="anmuxi.html" style="--c:#ff6b35">
+      <a class="portal reveal" data-tilt href="/apps/anmuxi.html" style="--c:#ff6b35">
         <span class="portal-ico"><svg viewBox="0 0 24 24"><path d="M12 3c3.2 4.2 5.2 6.8 5.2 9.4A5.2 5.2 0 0 1 6.8 12.4C6.8 9.8 8.8 7.2 12 3z"/><path d="M9.5 13.5a2.6 2.6 0 0 0 5 .6"/></svg></span>
         <h3>安慕希超燃</h3>
         <p>全屏旋转沉浸页。视频环幕 + 粒子场 + 彩虹流光标题，音浪与光环同步。</p>
@@ -1257,7 +1257,7 @@ body.ready .hero-zh{
         <p>服务器入口与联机指引。刷石机、甘蔗机、刷铁机在此 24 小时无人值守。</p>
         <span class="portal-meta"><span>mcjs.link</span><em>JOIN</em></span>
       </a>
-      <a class="portal reveal" data-tilt href="status.html" style="--c:#00ff88">
+      <a class="portal reveal" data-tilt href="/apps/status.html" style="--c:#00ff88">
         <span class="portal-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
         <h3>实时状态</h3>
         <p>xiezao 现在在干嘛、档期满不满、最近在玩什么。只读，只有本人能改。</p>
@@ -1350,7 +1350,7 @@ body.ready .hero-zh{
           <b style="color:var(--purple-soft)">愿景：</b>让未来的智能更可控、更开放、更有温度。
         </p>
         <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
-          <a class="btn" href="profile.html">查看个人简介 →</a>
+          <a class="btn" href="/apps/profile.html">查看个人简介 →</a>
           <a class="btn" href="https://github.com/" target="_blank" rel="noopener" style="--c:#b06bff">GitHub 主页 ↗</a>
         </div>
       </div>
@@ -1484,15 +1484,15 @@ body.ready .hero-zh{
           <h5>导航</h5>
           <a href="#portals">模块入口</a>
           <a href="#dossiers">通缉令</a>
-          <a href="profile.html">人物档案</a>
-          <a href="status.html">我的实时状态</a>
-          <a href="admin.html">状态后台</a>
+          <a href="/apps/profile.html">人物档案</a>
+          <a href="/apps/status.html">我的实时状态</a>
+          <a href="/apps/admin.html">状态后台</a>
         </div>
         <div class="foot-col">
           <h5>子系统</h5>
-          <a href="anmuxi.html">安慕希超燃</a>
+          <a href="/apps/anmuxi.html">安慕希超燃</a>
           <a href="https://mcjs.link/" target="_blank" rel="noopener">我的世界</a>
-          <a href="oldindex.html">初代主页（存档）</a>
+          <a href="/archive/oldindex.html">初代主页（存档）</a>
         </div>
         <div class="foot-col">
           <h5>联系</h5>
@@ -1783,8 +1783,8 @@ body.ready .hero-zh{
   }catch(e){}
 })();
 </script>
-<script src="assets/js/motion.js"></script>
-<script src="assets/js/liquid-glass.js"></script>
-<script src="assets/js/cursor-egg.js"></script>
+<script src="/assets/js/motion.js"></script>
+<script src="/assets/js/liquid-glass.js"></script>
+<script src="/assets/js/cursor-egg.js"></script>
 </body>
 </html>

@@ -509,9 +509,9 @@
     </style>
     <!-- 全站共享动效层。放在本页 <style> 之后：让 [data-tilt]:hover 能盖过
          .personnel-card:hover 自带的 transform，倾斜才生效 -->
-    <link rel="stylesheet" href="assets/css/motion.css">
+    <link rel="stylesheet" href="/assets/css/motion.css">
     <!-- 全站统一页头（与首页共用同一份实现） -->
-    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="/assets/css/header.css">
 
     <!-- 无 JS 时（motion.js 不会加 .in）不要让 .reveal 把内容藏起来 -->
     <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
@@ -545,7 +545,7 @@
     <!-- 导航栏：全站统一页头，样式见 assets/css/header.css -->
     <header class="site-head">
         <div class="head-inner">
-            <a class="brand" href="index.html" aria-label="神人工业 首页">
+            <a class="brand" href="/index.html" aria-label="神人工业 首页">
                 <span class="brand-mark" aria-hidden="true">
                     <svg viewBox="0 0 100 100"><path d="M58 8 L24 56 h20 l-7 36 36-52H52z" fill="#00f2ff"/></svg>
                 </span>
@@ -555,15 +555,15 @@
                 </span>
             </a>
             <nav class="menu" id="menu" aria-label="主导航">
-                <a href="index.html">// 主页</a>
-                <a href="index.html#dossiers">// 通缉令</a>
-                <a href="index.html#architects">// 架构师</a>
-                <a href="index.html#team">// 团队</a>
-                <a href="status.html">// 状态</a>
-                <a href="profile.html" class="active" aria-current="page">// 人物档案</a>
-                <a href="index.html#contact">// 联系</a>
+                <a href="/index.html">// 主页</a>
+                <a href="/index.html#dossiers">// 通缉令</a>
+                <a href="/index.html#architects">// 架构师</a>
+                <a href="/index.html#team">// 团队</a>
+                <a href="/apps/status.html">// 状态</a>
+                <a href="/apps/profile.html" class="active" aria-current="page">// 人物档案</a>
+                <a href="/index.html#contact">// 联系</a>
             </nav>
-            <a class="btn-cta" href="index.html">回到主页 →</a>
+            <a class="btn-cta" href="/index.html">回到主页 →</a>
             <button class="burger" id="burger" type="button" aria-label="切换菜单" aria-expanded="false"><span></span><span></span><span></span></button>
         </div>
     </header>
@@ -858,6 +858,6 @@
         // ==================== 初始渲染 ====================
         renderCards();
     </script>
-    <script src="assets/js/motion.js"></script>
+    <script src="/assets/js/motion.js"></script>
 </body>
 </html>
