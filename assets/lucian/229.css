@@ -1,0 +1,24 @@
+/* Lucian UX/UI Prompt #229 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#229 */
+.u229{position:relative;width:340px;height:340px;border-radius:30px;overflow:hidden;background:radial-gradient(90% 70% at 50% 0%,color-mix(in srgb,#22C55E 10%,transparent),transparent 70%),var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 30px 60px -36px var(--ux-shadow-strong);color:var(--ux-ink)}
+.u229-tm{position:absolute;left:14px;right:14px;top:16px;bottom:62px;border-radius:16px;background:#0B0D12;box-shadow:0 0 0 1px #232733,0 20px 40px -20px rgba(0,0,0,.6);overflow:hidden;color:#D1D5DB;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;line-height:1.75}
+.u229-bar{display:flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-bottom:1px solid #1E222C}
+.u229-bar i{width:9px;height:9px;border-radius:50%;background:#2E3340}
+.u229-bar i:nth-child(1){background:#F87171}.u229-bar i:nth-child(2){background:#FBBF24}.u229-bar i:nth-child(3){background:#34D399}
+.u229-bar span{margin-left:auto;color:#6B7280;font-size:9.5px}
+.u229-bd{padding:8px 12px}
+.u229-l{white-space:pre-wrap;overflow-wrap:anywhere}
+.u229-l .p{color:#34D399}
+.u229-l .d{color:#6B7280}
+.u229-l .ok{color:#34D399}
+.u229-l .sp{display:inline-block;width:1ch;color:#A78BFA}
+.u229-cu{display:inline-block;width:6px;height:12px;margin-left:1px;vertical-align:-2px;background:#E5E7EB;animation:u229-bl 1s steps(1) infinite}
+@keyframes u229-bl{50%{opacity:0}}
+.u229-pb{display:inline-block;width:110px;height:6px;margin:0 6px;border-radius:3px;background:#1F2430;vertical-align:1px;overflow:hidden}
+.u229-pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#34D399,#A78BFA);transition:width .25s}
+.u229-lk{padding:0;border:0;background:none;color:#60A5FA;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;animation:u229-gw 1.4s ease;text-align:left}
+@keyframes u229-gw{0%{text-shadow:0 0 0 transparent}30%{text-shadow:0 0 10px #60A5FA}100%{text-shadow:0 0 0 transparent}}
+.u229-lk:focus-visible{outline:2px solid #60A5FA;outline-offset:2px}
+.u229-re{position:absolute;left:14px;bottom:16px;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border:0;border-radius:11px;background:var(--ux-surface-2);box-shadow:inset 0 0 0 1px var(--ux-line);color:var(--ux-ink-2);font:inherit;font-size:11.5px;font-weight:850;cursor:pointer}
+.u229-re svg{width:12px;height:12px}
+.u229-re:focus-visible{outline:2px solid var(--ux-accent);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.u229-cu,.u229-lk{animation:none}.u229-pb i{transition:none}}

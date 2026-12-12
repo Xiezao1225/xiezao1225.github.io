@@ -1,0 +1,23 @@
+/* Lucian UX/UI Prompt #073 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#073 */
+.u073{position:relative;width:100%}
+.u073-ban{display:grid;grid-template-rows:1fr;transition:grid-template-rows .5s var(--ux-ease)}
+.u073.is-closed .u073-ban{grid-template-rows:0fr}
+.u073-ban>div{min-height:0;overflow:hidden}
+.u073-bar{position:relative;display:flex;align-items:center;gap:6px;height:56px;padding:0 6px 0 16px;background:linear-gradient(100deg,#5B3FD9,#7B61FF 40%,#FF6B8B);color:#fff;overflow:hidden}
+.u073-bar::after{content:"";position:absolute;top:0;bottom:0;width:80px;left:-100px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);animation:u073-shine 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes u073-shine{0%,60%{transform:translateX(0)}100%{transform:translateX(110vw)}}
+.u073-tag{height:22px;padding:0 7px;border-radius:7px;flex:none;display:inline-flex;align-items:center;background:rgba(255,255,255,.22);font-size:10.5px;font-weight:850;letter-spacing:.06em}
+.u073-msgs{position:relative;flex:1;height:100%;overflow:hidden;min-width:0}
+.u073-m{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;transform:translateY(100%);opacity:0;transition:transform .55s var(--ux-ease),opacity .4s}
+.u073-m.on{transform:none;opacity:1}
+.u073-m.up{transform:translateY(-100%);opacity:0}
+.u073-m b{font-size:13.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u073-m span{font-size:11.5px;font-weight:600;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u073-segs{display:flex;gap:3px;flex:none}
+.u073-segs i{width:12px;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
+.u073-segs i::after{content:"";display:block;height:100%;background:#fff;transform-origin:0 50%;transform:scaleX(var(--f,0))}
+.u073-b{width:30px;height:30px;flex:none;border:0;padding:0;border-radius:9px;display:grid;place-items:center;background:none;color:#fff;transition:background-color .2s,transform .3s var(--ux-spring)}
+.u073-b:hover{background:rgba(255,255,255,.18)}
+.u073-b:active{transform:scale(.88)}
+.u073-b:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.u073-b svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
