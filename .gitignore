@@ -1,9 +1,0 @@
-# 本地截图与临时文件（生成物，不入库）
-media/shots/
-
-# 系统 / 编辑器垃圾
-.DS_Store
-Thumbs.db
-desktop.ini
-*.log
-*.tmp
