@@ -1,43 +1,45 @@
 # xiezao1225.github.io
 
-xiezao 的个人页：一块写着「神人工业搬走了」的指路牌。
+xiezao 的个人网站：一个用 **Material 3 Expressive** 语言手写的单页。
+会变形的形状、会换气的动态配色、会回弹的按钮，还有一个真的能玩的实验室。
 
-神人工业整站已经迁到独立仓库，线上地址：
-**<https://xiezao1225.github.io/shenrentech.github.io/>**
+线上地址：<https://xiezao1225.github.io/>
+
+神人工业整站已迁至 **<https://xiezao1225.github.io/shenrentech.github.io/>**。
+这个页面保留迁移记录，同时作为个人介绍和 M3 Expressive 的练习场。
+
+## 设计说明
+
+- **动态配色**：青柠（默认，取自神人工业的信号绿）、鸢尾、珊瑚三套种子色，各有明暗两套 M3 色彩角色；切换时全站变量一起变，并写入 `localStorage`。
+- **形状系统**：英雄区和实验室里的形状不是静态 SVG，而是按角度采样、再用逐点弹簧插值出来的。有机、饼干、四叶、太阳、爆炸五种形状可以连续变形。
+- **动效**：形状旋转与呼吸、脸部眨眼/视线跟随、卡片悬停回弹、按钮状态层与点击水波、跑马灯、波浪加载指示器。全部尊重 `prefers-reduced-motion`。
+- **M3 组件**：按钮 / tonal / outlined / text、split button、FAB menu、segmented button、slider、switch、assist chips、wavy loading indicator、snackbar、mobile bottom sheet。
+- **字体**：系统字体栈（Noto Sans SC / HarmonyOS Sans SC / PingFang SC / Segoe UI / Microsoft YaHei），不请求外部字体，首屏没有字体下载。
+- **零依赖**：没有框架、没有构建步骤、没有 npm 包。HTML + CSS + 原生 JS。
 
 ## 页面结构
 
 ```
-index.html              单页：公告条 / 主角 / 迁移 / 现状 / 页脚
-assets/css/tokens.css   Lucian 的 --ux-* 设计令牌与 .ux 基础规则
-assets/css/site.css     这个页面自己的版式（不含元素内部样式）
-assets/js/site.js       复制新地址 → 弹 toast
-assets/lucian/*.css|js  用到的 Lucian 元素，一个元素一对文件，首行保留许可证注释
+index.html               单页
+assets/css/tokens.css    M3 色彩角色 × 3 套配色 × 明暗；形状 / 类型 / 动效 / 高度令牌
+assets/css/site.css      版式与组件（app bar、bento、迁移卡、实验室、联系、底部弹层）
+assets/js/site.js        形状弹簧引擎、主题/配色、菜单、复制、snackbar、组件交互
+assets/favicon.svg       会笑的 blob 图标
+assets/og.png            1200×630 社交预览图
 ```
 
-样式分层：`tokens.css`（变量）→ `assets/lucian/*.css`（元素）→ `site.css`（版式，最后加载用来覆盖尺寸）。
+样式分层：`tokens.css`（角色变量）→ `site.css`（组件与版式）。JS 不生成正文内容，只增强交互。
 
-## 用到的 Lucian UX/UI 元素
+## 一些可以玩的地方
 
-| ID | 元素 | 用在哪 |
-| --- | --- | --- |
-| #073 | Rolling announcement banner | 页顶公告条，滚动三条迁移信息，悬停暂停，可关闭 |
-| #226 | Grid-beam hero background | 主角背景，网格 + 沿格线流动的光束，鼠标附近网格点亮 |
-| #245 | Scramble-decoding headline | 主角右侧 DECODE 卡片，三句话乱码解码 |
-| #229 | Self-typing terminal demo | 迁移区的终端，演示 `git push` 与 `Ready on <新地址>` |
-| #435 | Toast notifications | 点「复制」后从底部弹出的确认提示，可滑动关闭 |
-| #447 | Day–night dark mode toggle | 页头的日夜开关，切换全站明暗并记住选择 |
-
-元素代码来自 <https://lucianlabs.dev/uxui-prompt/>，MIT License © 2026 Seokwoooo。
-每个元素的许可证注释保留在对应文件首行。
-
-移植时做过的调整（都属于「适配容器」，没改元素的尺寸、曲线和时长）：
-
-- #073 去掉演示用的假导航和卡片，只留公告条，改成整宽；
-- #226 从 340×340 卡片改成整屏背景，画布尺寸改为跟随容器并在 resize 时重算；
-- #229 命令换成迁移日志，最后一行链接点了直接打开新站（去掉了假的浏览器预览气泡）；
-- #435 去掉自带的 Save 按钮和 Undo，改成由页面按钮通过 `window.uxToast()` 触发；
-- #447 开关状态改为驱动整页 `data-theme`，并写入 localStorage。
+- 右上角调色盘：切换三套配色，整个页面实时换气。
+- 月亮 / 太阳：明暗主题切换，跟随系统或记住手动选择。
+- 点英雄区的大形状：连续变形成下一种形状；眼睛会跟着鼠标。
+- 「实验室」：选形状、拖弹性、开自动变形、换配色；所有形状同步变化。
+- 实验室右下角的 `+`：展开 FAB menu（换形状 / 换配色 / 复制地址）。
+- 点「复制地址」：新地址进剪贴板，底部弹出 snackbar。
+- 「十六个席位」：点任意字符查看神人工业的旧坐标。
+- 手机端右上角菜单：打开 M3 底部弹层。
 
 ## 本地预览
 
@@ -47,6 +49,21 @@ python -m http.server 8080
 
 打开 <http://localhost:8080/>。没有构建步骤，改完刷新即可。
 
-## 这个仓库里的历史
+## 兼容与可访问性
 
-迁出前的神人工业站点仍留在这个仓库的 Git 历史里（清空仓库前的内容），需要找回可以从历史里取。
+- 面向近两年的 Chrome / Edge / Safari / Firefox；使用 `color-mix()`、`<dialog>`、SVG `textPath` 等现代特性。
+- 键盘可操作：跳转链接、可见 `:focus-visible`、`aria-pressed` / `aria-expanded` / `aria-live`、原生 `<dialog>` 焦点管理。
+- 减少动效：`prefers-reduced-motion: reduce` 时停用跑马灯、旋转、眨眼和弹簧动画，形状直接到位。
+- 无 JS：正文、链接和迁移信息仍然可读；纯装饰性控件隐藏，避免出现点不动的按钮。
+
+## 参考
+
+- [Start building with Material 3 Expressive](https://m3.material.io/blog/building-with-m3-expressive)
+- [Compose Material 3 package summary](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary)
+- 形状语言参考了 Material 3 的 MaterialShapes（cookie / clover / sunny / burst 等）；组件与色彩角色按 M3 Expressive 的公开设计语言重新实现，并非 Google 官方实现。
+
+## 迁移与历史
+
+- 新站：<https://xiezao1225.github.io/shenrentech.github.io/>
+- 新仓库：<https://github.com/Xiezao1225/shenrentech.github.io>
+- 神人工业迁移前的站点仍留在这个仓库的 Git 历史里（清空仓库前的内容），需要找回可以从提交记录里取。

@@ -1,199 +1,730 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light" data-palette="lime">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>xiezao · 神人工业已迁移</title>
-<meta name="description" content="神人工业整站已迁至 https://xiezao1225.github.io/shenrentech.github.io/ ，这里留一面指路牌。">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#07080D">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2307080D'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23C8F065'/%3E%3C/svg%3E">
-<script>try{var t=localStorage.getItem('xiezao-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<title>xiezao — 把界面做得像会呼吸</title>
+<meta name="description" content="xiezao 的个人网站：前端、界面、动效与小工具。Material 3 Expressive 风格实验场；神人工业整站已迁至新地址。">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBFDF3">
+<link rel="canonical" href="https://xiezao1225.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xiezao1225.github.io/">
+<meta property="og:title" content="xiezao — 把界面做得像会呼吸">
+<meta property="og:description" content="前端、界面、动效与小工具。一个 Material 3 Expressive 风格的个人实验场。">
+<meta property="og:image" content="https://xiezao1225.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+(function(){
+  var d=document.documentElement, t=null, p=null, q=new URLSearchParams(location.search);
+  try{t=localStorage.getItem('xiezao-theme');p=localStorage.getItem('xiezao-palette');}catch(e){}
+  if(q.get('theme')==='light'||q.get('theme')==='dark')t=q.get('theme');
+  if(['lime','iris','coral'].indexOf(q.get('palette'))>-1)p=q.get('palette');
+  if(t!=='light'&&t!=='dark'){
+    t=(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';
+  }
+  if(['lime','iris','coral'].indexOf(p)<0)p='lime';
+  d.dataset.theme=t;d.dataset.palette=p;d.classList.add('js');
+})();
+</script>
 <link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/lucian/073.css">
-<link rel="stylesheet" href="assets/lucian/226.css">
-<link rel="stylesheet" href="assets/lucian/229.css">
-<link rel="stylesheet" href="assets/lucian/245.css">
-<link rel="stylesheet" href="assets/lucian/435.css">
-<link rel="stylesheet" href="assets/lucian/447.css">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
 
-<a class="skip" href="#main">跳到主要内容</a>
+<a class="skip-link" href="#main">跳到主要内容</a>
 
-<!-- Lucian UX/UI Prompt #073 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#073 -->
-<div class="ux u073" id="banner">
-  <div class="u073-ban"><div>
-    <div class="u073-bar" role="region" aria-label="站点公告" aria-roledescription="rotating banner">
-      <span class="u073-tag">NEW</span>
-      <div class="u073-msgs" aria-live="polite"></div>
-      <span class="u073-segs" aria-hidden="true"></span>
-      <button class="u073-b u073-nx" type="button" aria-label="下一条公告"><svg viewBox="0 0 14 14"><path d="M5 3l4 4-4 4"/></svg></button>
-      <button class="u073-b u073-x" type="button" aria-label="关闭公告"><svg viewBox="0 0 14 14"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7"/></svg></button>
-    </div>
-  </div></div>
-</div>
-
-<header class="site-header">
-  <div class="wrap site-header__row">
-    <a class="brand" href="#hero">
-      <b>xiezao</b>
-      <span>SHENREN IND.</span>
+<header class="app-bar" id="appBar">
+  <div class="app-bar__inner">
+    <a class="brand" href="#top" aria-label="xiezao，回到顶部">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40">
+          <path d="M20 4c6 0 12 4 13 10s-2 12-7 15-12 3-16-2S5 17 8 12s7-8 12-8Z" fill="currentColor"/>
+          <circle cx="16.4" cy="18" r="1.6" fill="var(--primary-container)"/>
+          <circle cx="23.6" cy="18" r="1.6" fill="var(--primary-container)"/>
+          <path d="M16 23.2c1.6 2 6.4 2 8 0" fill="none" stroke="var(--primary-container)" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand__text"><strong>xiezao</strong><small>独立开发者</small></span>
     </a>
-    <nav class="site-nav" aria-label="站点导航">
-      <a href="#migrate">迁移</a>
-      <a href="#about">现状</a>
-      <a class="ext" href="https://xiezao1225.github.io/shenrentech.github.io/" target="_blank" rel="noopener">新站 ↗</a>
+
+    <nav class="nav" aria-label="主导航">
+      <a href="#about">关于</a>
+      <a href="#work">作品</a>
+      <a href="#lab">实验室</a>
+      <a href="#contact">联系</a>
     </nav>
-    <!-- Lucian UX/UI Prompt #447 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#447 -->
-    <div class="header-switch">
-      <div class="ux u447" id="themeSwitch">
-        <button type="button" class="u447-b" role="switch" aria-checked="true" aria-label="切换到浅色模式">
-          <span class="u447-sky"></span>
-          <span class="u447-ngt"></span>
-          <svg class="u447-sr" viewBox="0 0 90 58" aria-hidden="true"><path d="M14 9Q14 14 19 14Q14 14 14 19Q14 14 9 14Q14 14 14 9Z"/><path d="M42 6Q42 10 46 10Q42 10 42 14Q42 10 38 10Q42 10 42 6Z"/><path d="M28 31Q28 35 32 35Q28 35 28 39Q28 35 24 35Q28 35 28 31Z"/><path d="M60 23Q60 26 63 26Q60 26 60 29Q60 26 57 26Q60 26 60 23Z"/><circle cx="7" cy="31" r="1.3"/><circle cx="50" cy="42" r="1.1"/><circle cx="68" cy="10" r="1.3"/><circle cx="36" cy="51" r="1"/><circle cx="76" cy="38" r="1"/></svg>
-          <span class="u447-halo"><i></i><i></i><i></i></span>
-          <svg class="u447-cl" viewBox="0 0 136 68" aria-hidden="true"><g fill="#CFE7FF"><circle cx="34" cy="46" r="18"/><circle cx="58" cy="36" r="20"/><circle cx="86" cy="40" r="18"/><circle cx="110" cy="28" r="21"/><circle cx="132" cy="40" r="18"/></g><g fill="#FFFFFF"><circle cx="22" cy="60" r="16"/><circle cx="46" cy="52" r="18"/><circle cx="74" cy="56" r="18"/><circle cx="98" cy="46" r="19"/><circle cx="124" cy="54" r="19"/></g></svg>
-          <span class="u447-th"><svg viewBox="0 0 62 62" aria-hidden="true"><circle cx="22" cy="24" r="6.5"/><circle cx="40" cy="38" r="8"/><circle cx="39" cy="18" r="3.6"/></svg></span>
+
+    <div class="app-bar__actions">
+      <div class="palette-wrap">
+        <button class="icon-btn" id="paletteBtn" type="button" aria-expanded="false" aria-controls="palettePop" aria-label="切换配色" title="切换配色">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-stroke">
+            <circle cx="12" cy="12" r="8.2"/>
+            <circle cx="9" cy="9" r="1.25" fill="currentColor" stroke="none"/>
+            <circle cx="15" cy="9" r="1.25" fill="currentColor" stroke="none"/>
+            <circle cx="9.6" cy="15.2" r="1.25" fill="currentColor" stroke="none"/>
+            <circle cx="14.8" cy="14.8" r="1.25" fill="currentColor" stroke="none"/>
+          </svg>
         </button>
+        <div class="palette-pop" id="palettePop" hidden>
+          <p class="palette-pop__label">配色 / DYNAMIC COLOR</p>
+          <button class="palette-opt" type="button" data-palette="lime" aria-pressed="true">
+            <span class="swatch" style="--s1:#C7F17A;--s2:#4A6600;--s3:#FFDEA6"></span>
+            <span class="palette-opt__text"><b>青柠</b><small>Lime · 默认</small></span>
+            <svg class="palette-opt__check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>
+          </button>
+          <button class="palette-opt" type="button" data-palette="iris" aria-pressed="false">
+            <span class="swatch" style="--s1:#EADDFF;--s2:#6750A4;--s3:#FFD8E4"></span>
+            <span class="palette-opt__text"><b>鸢尾</b><small>Iris · Material 基线</small></span>
+            <svg class="palette-opt__check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>
+          </button>
+          <button class="palette-opt" type="button" data-palette="coral" aria-pressed="false">
+            <span class="swatch" style="--s1:#FFD9E6;--s2:#B0005C;--s3:#FFDCC1"></span>
+            <span class="palette-opt__text"><b>珊瑚</b><small>Coral · 高饱和</small></span>
+            <svg class="palette-opt__check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>
+          </button>
+        </div>
       </div>
+
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" data-theme-toggle aria-label="切换到深色模式" title="切换明暗">
+        <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" fill="currentColor"/>
+          <path d="M12 2.4v2.4M12 19.2v2.4M2.4 12h2.4M19.2 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/>
+        </svg>
+        <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6Z" fill="currentColor"/>
+        </svg>
+      </button>
+
+      <a class="btn btn--text app-bar__cta" href="https://xiezao1225.github.io/shenrentech.github.io/" target="_blank" rel="noopener">
+        新站
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg>
+      </a>
+
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-haspopup="dialog" aria-controls="mobileMenu" aria-label="打开菜单">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-stroke"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
     </div>
   </div>
 </header>
 
 <main id="main">
 
-  <!-- Lucian UX/UI Prompt #226 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#226 -->
-  <section class="hero ux u226" id="hero">
-    <div class="u226-gd" aria-hidden="true"></div>
-    <div class="u226-gl" aria-hidden="true"></div>
-    <canvas class="u226-cv" aria-hidden="true"></canvas>
-    <div class="u226-glow" aria-hidden="true"></div>
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="hero__wash" aria-hidden="true">
+      <span class="wash wash--a"></span>
+      <span class="wash wash--b"></span>
+      <span class="wash wash--c"></span>
+    </div>
 
-    <div class="wrap hero__inner">
-      <div>
-        <p class="hero__eyebrow"><i aria-hidden="true"></i>XIEZAO · 独立开发者</p>
-        <h1 class="hero__title">xiezao</h1>
-        <p class="hero__lede">神人工业搬走了，这里留一面指路牌。</p>
-        <p class="hero__body">写前端、做界面、折腾小工具。原来那套站点——首页、状态板、人物档案、旧版归档——已经整体迁到独立仓库，这个地址只剩入口。</p>
-        <div class="hero__actions">
-          <a class="btn btn--signal" href="https://xiezao1225.github.io/shenrentech.github.io/" target="_blank" rel="noopener">
-            前往新站
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    <div class="shell hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow reveal">
+          <span class="eyebrow__dot" aria-hidden="true"></span>
+          独立开发者 · 前端 / 界面 / 小工具
+        </p>
+
+        <h1 class="hero__name reveal" aria-label="xiezao">
+          <span aria-hidden="true">x</span><span aria-hidden="true">i</span><span aria-hidden="true">e</span><span aria-hidden="true">z</span><span aria-hidden="true">a</span><span aria-hidden="true">o</span>
+        </h1>
+
+        <p class="hero__tagline reveal">把界面，<br>做得像<span class="highlight">会呼吸</span>。</p>
+
+        <p class="hero__body reveal">
+          我是 xiezao。写前端、做界面、折腾小工具，喜欢 Material 3 的形与色，
+          也喜欢那些“没什么用但让人想点一下”的细节。
+        </p>
+
+        <p class="hero__note reveal">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4"/><path d="M8 7.2v3.6M8 4.9v.2"/></svg>
+          神人工业整站已搬去新仓库，这里留作我的个人实验场。
+          <a href="#work">看迁移记录</a>
+        </p>
+
+        <div class="hero__actions reveal">
+          <a class="btn btn--filled ripple" href="#work">
+            看看作品
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg>
           </a>
-          <button class="btn btn--line" type="button" data-copy>复制新地址</button>
+          <a class="btn btn--outlined ripple" href="https://xiezao1225.github.io/shenrentech.github.io/" target="_blank" rel="noopener">
+            神人工业新站
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg>
+          </a>
         </div>
-        <p class="hero__meta"><span>SM-8943</span><span>121 COMMITS</span><span>MATERIAL 3</span><span>2026-12</span></p>
+
+        <ul class="hero__meta reveal" aria-label="站点与作品数据">
+          <li>SM-8943</li>
+          <li>121 COMMITS</li>
+          <li>16 SEATS</li>
+          <li>M3 EXPRESSIVE</li>
+        </ul>
       </div>
 
-      <!-- Lucian UX/UI Prompt #245 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#245 -->
-      <div class="hero__card">
-        <div class="ux u245" id="decode">
-          <p class="u245-k"><i aria-hidden="true"></i>DECODE<b class="u245-st" role="status">Decoded</b></p>
-          <h2 class="u245-h"></h2>
-          <div class="u245-ft">
-            <div class="u245-ps" role="group" aria-label="切换文案">
-              <button class="u245-p" type="button" aria-pressed="true" aria-label="第一句">01</button>
-              <button class="u245-p" type="button" aria-pressed="false" aria-label="第二句">02</button>
-              <button class="u245-p" type="button" aria-pressed="false" aria-label="第三句">03</button>
-            </div>
-            <div class="u245-sps" role="group" aria-label="解码速度">
-              <button class="u245-sp" type="button" aria-pressed="false">慢</button>
-              <button class="u245-sp" type="button" aria-pressed="true">中</button>
-              <button class="u245-sp" type="button" aria-pressed="false">快</button>
-            </div>
+      <div class="hero__visual reveal">
+        <div class="shape-stage" id="heroStage">
+          <span class="shape-stage__glow" aria-hidden="true"></span>
+          <span class="float-shape float-shape--a" aria-hidden="true"></span>
+          <span class="float-shape float-shape--b" aria-hidden="true"></span>
+          <span class="float-shape float-shape--c" aria-hidden="true"></span>
+
+          <div class="shape-stage__tilt" id="heroTilt">
+            <button class="shape-button" id="heroShapeBtn" type="button" aria-label="换一个形状">
+              <svg class="shape-svg" viewBox="0 0 640 640" role="presentation">
+                <defs>
+                  <linearGradient id="blobGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" style="stop-color:var(--primary-container)"/>
+                    <stop offset=".52" style="stop-color:var(--tertiary-container)"/>
+                    <stop offset="1" style="stop-color:var(--secondary-container)"/>
+                  </linearGradient>
+                  <radialGradient id="blobGloss" cx="34%" cy="26%" r="72%">
+                    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".62"/>
+                    <stop offset=".55" stop-color="#FFFFFF" stop-opacity=".06"/>
+                    <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+                  </radialGradient>
+                  <path id="orbitPath" d="M320 48a272 272 0 1 1 0 544a272 272 0 1 1 0-544"/>
+                </defs>
+
+                <g class="shape-orbit" aria-hidden="true">
+                  <circle class="orbit-ring" cx="320" cy="320" r="272"/>
+                  <circle class="orbit-dot" cx="320" cy="48" r="4"/>
+                  <circle class="orbit-dot" cx="592" cy="320" r="3"/>
+                  <circle class="orbit-dot" cx="320" cy="592" r="2.5"/>
+                </g>
+                <text class="orbit-text" aria-hidden="true">
+                  <textPath href="#orbitPath" textLength="1690" lengthAdjust="spacing">M3 EXPRESSIVE · SHAPE · COLOR · MOTION · TYPE · M3 EXPRESSIVE · SPRING · MORPH · </textPath>
+                </text>
+
+                <g class="shape-rotator">
+                  <path class="shape-path" id="heroShapePath" d="M320 96c76 0 146 28 186 90s30 144-14 198-120 90-199 77S151 393 121 327s-8-141 53-181 91-50 146-50Z"/>
+                  <path class="shape-gloss" id="heroShapeGloss" d="M320 96c76 0 146 28 186 90s30 144-14 198-120 90-199 77S151 393 121 327s-8-141 53-181 91-50 146-50Z"/>
+                </g>
+
+                <g class="face" id="heroFace" aria-hidden="true">
+                  <ellipse class="face__blush" cx="232" cy="330" rx="23" ry="12"/>
+                  <ellipse class="face__blush" cx="408" cy="330" rx="23" ry="12"/>
+                  <g class="face__eyes">
+                    <ellipse class="face__eye" cx="266" cy="296" rx="15" ry="18"/>
+                    <ellipse class="face__eye face__eye--r" cx="374" cy="296" rx="15" ry="18"/>
+                  </g>
+                  <path class="face__smile" d="M264 344c14 22 42 30 56 30s42-8 56-30"/>
+                </g>
+              </svg>
+            </button>
           </div>
+
+          <span class="shape-tag" id="heroShapeTag">shape / organic</span>
+          <span class="spring-tag">spring / expressive</span>
         </div>
+
+        <p class="shape-hint">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 6-4 1 2 4-2 1-2-4-3 3Z"/></svg>
+          点一下，换一种形状
+        </p>
       </div>
     </div>
   </section>
 
-  <section class="section" id="migrate">
-    <div class="wrap">
-      <p class="eyebrow">MIGRATION · 2026-12</p>
-      <h2>神人工业<br>已经搬走</h2>
-      <p class="lead">旧站已清空，全部内容连同 121 次提交迁到了独立仓库。下面这个地址是唯一入口，收藏它。</p>
-
-      <div class="migrate__grid">
-        <div>
-          <div class="url-card">
-            <p class="url-card__head"><i aria-hidden="true"></i>NEW ADDRESS · 新地址</p>
-            <div class="url-card__row">
-              <a class="url-card__value" href="https://xiezao1225.github.io/shenrentech.github.io/" target="_blank" rel="noopener">https://xiezao1225.github.io/shenrentech.github.io/</a>
-              <button class="copy" type="button" data-copy>复制</button>
-            </div>
-          </div>
-          <div class="hero__actions">
-            <a class="btn btn--accent" href="https://xiezao1225.github.io/shenrentech.github.io/" target="_blank" rel="noopener">
-              打开新站
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </a>
-            <a class="btn btn--outline" href="#about">这一页还剩什么</a>
-          </div>
-        </div>
-
-        <!-- Lucian UX/UI Prompt #229 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#229 -->
-        <div class="ux u229" id="terminal">
-          <div class="u229-tm" role="log" aria-label="迁移终端演示"><div class="u229-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/xiezao</span></div><div class="u229-bd"></div></div>
-          <button type="button" class="u229-re"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M10 4.6A4.2 4.2 0 1 0 10.4 7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10.5 1.8v3H7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>重播</button>
-        </div>
+  <!-- ================= MARQUEE ================= -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <div class="marquee__group">
+        <span>SHAPE</span><svg viewBox="0 0 24 24"><path d="M12 1c1.2 6 4.8 9.6 11 11-6.2 1.4-9.8 5-11 11-1.2-6-4.8-9.6-11-11C7.2 10.6 10.8 7 12 1Z"/></svg>
+        <span>COLOR</span><svg viewBox="0 0 24 24"><path d="M12 1c1.2 6 4.8 9.6 11 11-6.2 1.4-9.8 5-11 11-1.2-6-4.8-9.6-11-11C7.2 10.6 10.8 7 12 1Z"/></svg>
+        <span>TYPE</span><svg viewBox="0 0 24 24"><path d="M12 1c1.2 6 4.8 9.6 11 11-6.2 1.4-9.8 5-11 11-1.2-6-4.8-9.6-11-11C7.2 10.6 10.8 7 12 1Z"/></svg>
+        <span>MOTION</span><svg viewBox="0 0 24 24"><path d="M12 1c1.2 6 4.8 9.6 11 11-6.2 1.4-9.8 5-11 11-1.2-6-4.8-9.6-11-11C7.2 10.6 10.8 7 12 1Z"/></svg>
+        <span>SPRING</span><svg viewBox="0 0 24 24"><path d="M12 1c1.2 6 4.8 9.6 11 11-6.2 1.4-9.8 5-11 11-1.2-6-4.8-9.6-11-11C7.2 10.6 10.8 7 12 1Z"/></svg>
+        <span>MORPH</span><svg viewBox="0 0 24 24"><path d="M12 1c1.2 6 4.8 9.6 11 11-6.2 1.4-9.8 5-11 11-1.2-6-4.8-9.6-11-11C7.2 10.6 10.8 7 12 1Z"/></svg>
+      </div>
+      <div class="marquee__group">
+        <span>SHAPE</span><svg viewBox="0 0 24 24"><path d="M12 1c1.2 6 4.8 9.6 11 11-6.2 1.4-9.8 5-11 11-1.2-6-4.8-9.6-11-11C7.2 10.6 10.8 7 12 1Z"/></svg>
+        <span>COLOR</span><svg viewBox="0 0 24 24"><path d="M12 1c1.2 6 4.8 9.6 11 11-6.2 1.4-9.8 5-11 11-1.2-6-4.8-9.6-11-11C7.2 10.6 10.8 7 12 1Z"/></svg>
+        <span>TYPE</span><svg viewBox="0 0 24 24"><path d="M12 1c1.2 6 4.8 9.6 11 11-6.2 1.4-9.8 5-11 11-1.2-6-4.8-9.6-11-11C7.2 10.6 10.8 7 12 1Z"/></svg>
+        <span>MOTION</span><svg viewBox="0 0 24 24"><path d="M12 1c1.2 6 4.8 9.6 11 11-6.2 1.4-9.8 5-11 11-1.2-6-4.8-9.6-11-11C7.2 10.6 10.8 7 12 1Z"/></svg>
+        <span>SPRING</span><svg viewBox="0 0 24 24"><path d="M12 1c1.2 6 4.8 9.6 11 11-6.2 1.4-9.8 5-11 11-1.2-6-4.8-9.6-11-11C7.2 10.6 10.8 7 12 1Z"/></svg>
+        <span>MORPH</span><svg viewBox="0 0 24 24"><path d="M12 1c1.2 6 4.8 9.6 11 11-6.2 1.4-9.8 5-11 11-1.2-6-4.8-9.6-11-11C7.2 10.6 10.8 7 12 1Z"/></svg>
       </div>
     </div>
-  </section>
+  </div>
 
+  <!-- ================= ABOUT ================= -->
   <section class="section" id="about">
-    <div class="wrap">
-      <p class="eyebrow">STATUS · 现状</p>
-      <h2>这个地址还剩什么</h2>
-      <p class="lead">一面指路牌，一份记录。站点本身已经不在这个仓库里了。</p>
-      <div class="facts">
-        <div>
-          <small>01 / 内容</small>
-          <h3>全部迁走</h3>
-          <p>首页、状态板、人物档案、旧版归档，44 个文件一起走，一个没落下。</p>
+    <div class="shell">
+      <header class="section-head">
+        <p class="section-eyebrow reveal"><span>01</span>关于 / ABOUT</p>
+        <h2 class="section-title reveal">做界面的人，<br>也做点没用的东西。</h2>
+        <p class="section-lede reveal">
+          大部分时间在浏览器里搭东西：先把结构理顺，再让颜色、字和动效各自说话。
+          偶尔为了一个圆角或一次回弹，把一个页面重写三遍。
+        </p>
+      </header>
+
+      <div class="bento">
+        <article class="card card--intro reveal">
+          <p class="card__kicker">WORKBENCH / 工作台</p>
+          <h3 class="card__big">结构、颜色、字，<br>最后是那一下回弹。</h3>
+          <p class="card__body">
+            喜欢从一块颜色和一个形状开始，把信息排到它该在的位置，再给交互留一点弹性。
+            做得最多的是网页；做得最开心的是那些“好像没什么用”的细节。
+          </p>
+          <ul class="chip-row" aria-label="关注方向">
+            <li class="chip">版式</li>
+            <li class="chip">动效</li>
+            <li class="chip">可访问性</li>
+            <li class="chip">Material 3</li>
+            <li class="chip">小工具</li>
+          </ul>
+          <div class="card__sig" aria-hidden="true">
+            <svg viewBox="0 0 120 28"><path d="M3 20c14-17 22 7 34-3s13 6 24-2 16 4 27-6 15 1 27-6"/></svg>
+            <span>xiezao</span>
+          </div>
+        </article>
+
+        <article class="card card--status reveal">
+          <p class="card__kicker">NOW / 现在</p>
+          <div class="status-list">
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <div><b>重写这个页面</b><small>M3 Expressive 练习场</small></div>
+              <span class="status-tag">进行中</span>
+            </div>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <div><b>神人工业迁移收尾</b><small>121 次提交已搬完</small></div>
+              <span class="status-tag">已完成</span>
+            </div>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <div><b>研究形状与弹簧</b><small>让圆角之外也有表情</small></div>
+              <span class="status-tag">长期</span>
+            </div>
+          </div>
+          <div class="status-signal" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <p class="status-caption">还在折腾。</p>
+        </article>
+
+        <article class="card card--tools reveal">
+          <p class="card__kicker">TOOLBOX / 手边</p>
+          <h3 class="card__mid">工具是手的延伸，<br>不是身份。</h3>
+          <ul class="chip-row" aria-label="常用工具与技术">
+            <li class="chip">HTML</li>
+            <li class="chip">CSS</li>
+            <li class="chip">JavaScript</li>
+            <li class="chip">动效</li>
+            <li class="chip">Git</li>
+            <li class="chip">Compose（在读）</li>
+          </ul>
+          <ul class="principle-list" aria-label="设计偏好">
+            <li><span>01</span>先能读，再好看。</li>
+            <li><span>02</span>动效是标点，不是正文。</li>
+            <li><span>03</span>圆角可以怪，但不能挡路。</li>
+          </ul>
+          <p class="card__foot">最近在读 Compose Material3 的文档，想把那套弹簧和形状系统搬到网页里。</p>
+        </article>
+
+        <article class="card card--seats reveal">
+          <p class="card__kicker">ARCHIVE / 旧坐标</p>
+          <h3 class="card__mid">十六个席位</h3>
+          <p class="card__note">神人工业的旧坐标，4×4，十六个字符。点一个看看。</p>
+          <div class="seats" id="seatGrid" role="group" aria-label="十六个席位">
+            <button class="seat-btn" type="button" style="--h:117" data-zone="A1" data-name="主结构" data-desc="塔体与钢架。承重优先于好看。" aria-label="A1 主结构" aria-pressed="false">u</button>
+            <button class="seat-btn" type="button" style="--h:121" data-zone="A2" data-name="立面" data-desc="幕墙与开窗。一张图改九版。" aria-label="A2 立面" aria-pressed="false">y</button>
+            <button class="seat-btn" type="button" style="--h:113" data-zone="A3" data-name="地基" data-desc="桩基与荷载。看不见的那部分。" aria-label="A3 地基" aria-pressed="false">q</button>
+            <button class="seat-btn" type="button" style="--h:56" data-zone="A4" data-name="放样" data-desc="1:1 对位。差一格就重来。" aria-label="A4 放样" aria-pressed="false">8</button>
+            <button class="seat-btn" type="button" style="--h:57" data-zone="B1" data-name="母线" data-desc="分级配电。LV / MV / HV。" aria-label="B1 母线" aria-pressed="false">9</button>
+            <button class="seat-btn" type="button" style="--h:52" data-zone="B2" data-name="回路" data-desc="逻辑与时序。少一根就停。" aria-label="B2 回路" aria-pressed="false">4</button>
+            <button class="seat-btn" type="button" style="--h:116" data-zone="B3" data-name="传动" data-desc="齿轮、皮带、轴。转起来别抖。" aria-label="B3 传动" aria-pressed="false">t</button>
+            <button class="seat-btn" type="button" style="--h:121" data-zone="B4" data-name="配电" data-desc="分区供电。与 A2 共用代号。" aria-label="B4 配电" aria-pressed="false">y</button>
+            <button class="seat-btn" type="button" style="--h:99" data-zone="C1" data-name="传送" data-desc="分拣与路由。别堵在弯道。" aria-label="C1 传送" aria-pressed="false">c</button>
+            <button class="seat-btn" type="button" style="--h:109" data-zone="C2" data-name="仓储" data-desc="立体货架。先算库存再签收。" aria-label="C2 仓储" aria-pressed="false">m</button>
+            <button class="seat-btn" type="button" style="--h:106" data-zone="C3" data-name="调度" data-desc="车流与编组。错峰会死锁。" aria-label="C3 调度" aria-pressed="false">j</button>
+            <button class="seat-btn" type="button" style="--h:120" data-zone="C4" data-name="计量" data-desc="称重与计数。账要对得上。" aria-label="C4 计量" aria-pressed="false">x</button>
+            <button class="seat-btn" type="button" style="--h:100" data-zone="D1" data-name="蒸汽" data-desc="锅炉与管网。压力表不说谎。" aria-label="D1 蒸汽" aria-pressed="false">d</button>
+            <button class="seat-btn" type="button" style="--h:51" data-zone="D2" data-name="电压" data-desc="三级切换。3V 是信号，不是蛮力。" aria-label="D2 电压" aria-pressed="false">3</button>
+            <button class="seat-btn" type="button" style="--h:86" data-zone="D3" data-name="主控" data-desc="中控室。全串唯一的大写。" aria-label="D3 主控" aria-pressed="false">V</button>
+            <button class="seat-btn" type="button" style="--h:58" data-zone="D4" data-name="待命" data-desc="输入位。空着，等下一条指令。" aria-label="D4 待命" aria-pressed="false">:</button>
+          </div>
+          <p class="seat-readout" id="seatReadout" aria-live="polite">
+            <b>A1 · 主结构</b><span> — 塔体与钢架。承重优先于好看。</span>
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WORK / MIGRATION ================= -->
+  <section class="section section--tinted" id="work">
+    <div class="shell">
+      <header class="section-head">
+        <p class="section-eyebrow reveal"><span>02</span>作品 / WORK</p>
+        <h2 class="section-title reveal">厂搬走了，<br>指针还在。</h2>
+        <p class="section-lede reveal">
+          神人工业整站——首页、状态板、人物档案、旧版归档——已经连同提交历史搬去独立仓库。
+          这个页面负责指路，以及继续玩。
+        </p>
+      </header>
+
+      <article class="feature-card reveal">
+        <div class="feature-card__main">
+          <div class="chip-row">
+            <span class="chip chip--on-color">SHENREN INDUSTRIES</span>
+            <span class="chip chip--on-color">MIGRATED · 2026-12</span>
+          </div>
+          <h3>十六个字符，<br>四个分区。</h3>
+          <p class="feature-card__body">
+            一个由 16 个字符构成的集体，4×4 分区，色相 51°–121°。
+            现在它有了新地址，旧链接会 404，但提交历史一条不少。
+          </p>
+          <div class="url-field">
+            <span class="url-field__label">NEW ADDRESS</span>
+            <a class="url-field__value" href="https://xiezao1225.github.io/shenrentech.github.io/" target="_blank" rel="noopener">https://xiezao1225.github.io/<wbr>shenrentech.github.io/</a>
+            <button class="icon-btn icon-btn--on-field ripple" type="button" data-copy aria-label="复制新地址" title="复制新地址">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-stroke"><rect x="8" y="8" width="11" height="11" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>
+            </button>
+          </div>
+          <div class="feature-card__actions">
+            <a class="btn btn--inverse ripple" href="https://xiezao1225.github.io/shenrentech.github.io/" target="_blank" rel="noopener">
+              打开新站
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg>
+            </a>
+            <button class="btn btn--on-color ripple" type="button" data-copy>复制地址</button>
+          </div>
         </div>
-        <div>
-          <small>02 / 历史</small>
-          <h3>121 次提交</h3>
-          <p>不是压成一个快照推上去，提交历史完整搬进了新仓库，能翻到每一次改动。</p>
+
+        <aside class="receipt" aria-label="迁移清单">
+          <div class="receipt__head"><span>MIGRATION RECEIPT</span><span>NO. 121</span></div>
+          <div class="receipt__cut" aria-hidden="true"></div>
+          <dl class="receipt__rows">
+            <div><dt>文件</dt><dd>44</dd></div>
+            <div><dt>提交</dt><dd>121</dd></div>
+            <div><dt>席位</dt><dd>16</dd></div>
+            <div><dt>丢失</dt><dd>0</dd></div>
+          </dl>
+          <div class="receipt__foot"><span>100% COMPLETE</span><span>2026-12</span></div>
+          <span class="receipt__stamp">MIGRATED</span>
+        </aside>
+      </article>
+
+      <div class="project-grid">
+        <article class="project-card reveal">
+          <span class="project-card__num" aria-hidden="true">01</span>
+          <p class="card__kicker">SITE / 2026-12</p>
+          <h3>这个页面</h3>
+          <p>M3 Expressive 个人页：会变形的形状、会换气的颜色、会回弹的按钮。没有框架，全部手写。</p>
+          <div class="project-card__tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
+          <a class="text-link" href="https://github.com/Xiezao1225/xiezao1225.github.io" target="_blank" rel="noopener">看源码 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></a>
+        </article>
+
+        <article class="project-card reveal">
+          <span class="project-card__num" aria-hidden="true">02</span>
+          <p class="card__kicker">ARCHIVE / GIT</p>
+          <h3>旧版归档</h3>
+          <p>清空前的神人工业还留在这个仓库的 Git 历史里。需要找回，从提交记录里取。</p>
+          <div class="project-card__tags"><span>44 FILES</span><span>121 COMMITS</span></div>
+          <a class="text-link" href="https://github.com/Xiezao1225/xiezao1225.github.io/commits/main" target="_blank" rel="noopener">翻提交记录 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></a>
+        </article>
+
+        <article class="project-card reveal">
+          <span class="project-card__num" aria-hidden="true">03</span>
+          <p class="card__kicker">LIVE / NEW HOME</p>
+          <h3>神人工业新站</h3>
+          <p>首页、状态板、人物档案、旧版归档，现在都在独立仓库里，从 /apps/ 下面进入。</p>
+          <div class="project-card__tags"><span>LIVE</span><span>NEW PATH</span></div>
+          <a class="text-link" href="https://xiezao1225.github.io/shenrentech.github.io/" target="_blank" rel="noopener">打开新站 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LAB ================= -->
+  <section class="section" id="lab">
+    <div class="shell">
+      <header class="section-head">
+        <p class="section-eyebrow reveal"><span>03</span>实验室 / LAB</p>
+        <h2 class="section-title reveal">按一下，<br>看它怎么动。</h2>
+        <p class="section-lede reveal">
+          这一页本身就是 Material 3 Expressive 的练习：形状会变形，颜色会换气，按钮会回弹。
+          下面的控件不是摆设，都能用；改完再看一眼右上角的形状。
+        </p>
+      </header>
+
+      <div class="lab-grid">
+        <div class="lab-panel reveal">
+          <div class="control">
+            <div class="control__head"><span>形状</span><output id="shapeOut" aria-live="polite">有机</output></div>
+            <div class="segmented" role="group" aria-label="选择形状">
+              <button class="segmented__item" type="button" data-shape="organic" aria-pressed="true">
+                <svg class="segmented__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5c3.8 0 6.5 2.6 6.5 6.5S11.8 14.5 8 14.5 1.5 11.8 1.5 8 4.2 1.5 8 1.5Z"/></svg>
+                <span>有机</span>
+                <svg class="segmented__check" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.2l2.6 2.5L10 3.2"/></svg>
+              </button>
+              <button class="segmented__item" type="button" data-shape="cookie" aria-pressed="false">
+                <svg class="segmented__icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-dasharray="2.1 1.7"/></svg>
+                <span>饼干</span>
+                <svg class="segmented__check" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.2l2.6 2.5L10 3.2"/></svg>
+              </button>
+              <button class="segmented__item" type="button" data-shape="clover" aria-pressed="false">
+                <svg class="segmented__icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="4.2" r="3"/><circle cx="11.8" cy="8" r="3"/><circle cx="8" cy="11.8" r="3"/><circle cx="4.2" cy="8" r="3"/></svg>
+                <span>四叶</span>
+                <svg class="segmented__check" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.2l2.6 2.5L10 3.2"/></svg>
+              </button>
+              <button class="segmented__item" type="button" data-shape="sunny" aria-pressed="false">
+                <svg class="segmented__icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.4v1.8M8 12.8v1.8M1.4 8h1.8M12.8 8h1.8M3.4 3.4l1.3 1.3M11.3 11.3l1.3 1.3M12.6 3.4l-1.3 1.3M4.7 11.3l-1.3 1.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span>太阳</span>
+                <svg class="segmented__check" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.2l2.6 2.5L10 3.2"/></svg>
+              </button>
+              <button class="segmented__item" type="button" data-shape="burst" aria-pressed="false">
+                <svg class="segmented__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l1.6 4.1L14 3.6l-2.5 3.9 3.5 1.9-4.3.5L11 14l-3-3.2L5 14l.8-4.1-4.3-.5 3.5-1.9L2.5 3.6l4.4 1.5Z"/></svg>
+                <span>爆炸</span>
+                <svg class="segmented__check" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.2l2.6 2.5L10 3.2"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="control">
+            <label class="control__head" for="springSlider"><span>弹性</span><output id="springOut" aria-live="polite">弹</output></label>
+            <input class="slider" id="springSlider" type="range" min="0" max="100" value="62" aria-describedby="springHelp">
+            <p class="control__hint" id="springHelp">越高，回弹越明显。拖完松手，形状会自己抖一下。</p>
+            <div class="slider__scale" aria-hidden="true"><span>稳</span><span>弹</span><span>飞</span></div>
+          </div>
+
+          <div class="control control--row">
+            <div class="control__copy"><b>自动变形</b><p>每几秒自己换一个形状。</p></div>
+            <label class="switch">
+              <input id="autoMorph" type="checkbox">
+              <span class="switch__track"><span class="switch__thumb"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.2l2.6 2.5L10 3.2"/></svg></span></span>
+              <span class="sr-only">自动变形</span>
+            </label>
+          </div>
+
+          <div class="control">
+            <div class="control__head"><span>配色</span><output id="paletteOut" aria-live="polite">青柠</output></div>
+            <div class="swatch-row" role="group" aria-label="选择配色">
+              <button class="swatch-btn" type="button" data-palette="lime" aria-pressed="true" aria-label="青柠配色">
+                <span style="background:#C7F17A"></span><span style="background:#4A6600"></span><span style="background:#FFDEA6"></span>
+              </button>
+              <button class="swatch-btn" type="button" data-palette="iris" aria-pressed="false" aria-label="鸢尾配色">
+                <span style="background:#EADDFF"></span><span style="background:#6750A4"></span><span style="background:#FFD8E4"></span>
+              </button>
+              <button class="swatch-btn" type="button" data-palette="coral" aria-pressed="false" aria-label="珊瑚配色">
+                <span style="background:#FFD9E6"></span><span style="background:#B0005C"></span><span style="background:#FFDCC1"></span>
+              </button>
+            </div>
+          </div>
+
+          <button class="btn btn--tonal btn--block ripple" id="randomShape" type="button">
+            随机一个形状
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.4" y="2.4" width="11.2" height="11.2" rx="3"/><circle cx="5.7" cy="5.7" r=".9" fill="currentColor" stroke="none"/><circle cx="10.3" cy="10.3" r=".9" fill="currentColor" stroke="none"/><circle cx="10.3" cy="5.7" r=".9" fill="currentColor" stroke="none"/></svg>
+          </button>
         </div>
-        <div>
-          <small>03 / 路径</small>
-          <h3>地址也变了</h3>
-          <p>旧站是 /status.html 这种扁平地址，现在都在 /apps/ 下面，旧链接会 404。</p>
+
+        <div class="lab-demo reveal">
+          <div class="lab-demo__head"><span>LIVE STAGE / 实时</span><span id="labMood">spring / 0.62</span></div>
+          <div class="lab-stage" id="labStage">
+            <svg viewBox="0 0 400 400" role="presentation">
+              <defs>
+                <linearGradient id="labBlobGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" style="stop-color:var(--primary-container)"/>
+                  <stop offset=".52" style="stop-color:var(--tertiary-container)"/>
+                  <stop offset="1" style="stop-color:var(--secondary-container)"/>
+                </linearGradient>
+                <radialGradient id="labBlobGloss" cx="34%" cy="26%" r="72%">
+                  <stop offset="0" stop-color="#FFFFFF" stop-opacity=".5"/>
+                  <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <g class="lab-rotator">
+                <path class="shape-path" id="labShapePath" d="M200 58c50 0 96 20 122 58s22 92-6 125-75 59-125 51-93-47-112-89-4-88 34-113 56-32 87-32Z"/>
+                <path class="shape-gloss" id="labShapeGloss" d="M200 58c50 0 96 20 122 58s22 92-6 125-75 59-125 51-93-47-112-89-4-88 34-113 56-32 87-32Z"/>
+              </g>
+            </svg>
+
+            <div class="fab-menu" id="fabMenu">
+              <div class="fab-menu__items">
+                <button class="fab fab--mini" type="button" data-fab="shape" aria-label="换一个形状">
+                  <span class="fab__label">换形状</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5 0 9 3.4 9 9s-4 9-9 9-9-4-9-9 4-9 9-9Z"/></svg>
+                </button>
+                <button class="fab fab--mini" type="button" data-fab="palette" aria-label="换一套配色">
+                  <span class="fab__label">换配色</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-stroke"><circle cx="12" cy="12" r="8"/><circle cx="9" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="9.5" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg>
+                </button>
+                <button class="fab fab--mini" type="button" data-fab="copy" aria-label="复制新地址">
+                  <span class="fab__label">复制地址</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-stroke"><rect x="8" y="8" width="11" height="11" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>
+                </button>
+              </div>
+              <button class="fab fab--main" id="fabToggle" type="button" aria-expanded="false" aria-label="打开快捷操作">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="lab-demo__foot">
+            <p>形状、配色、弹性是同一套状态，页面上所有形状会一起变。</p>
+            <div class="button-group" role="group" aria-label="快捷操作">
+              <button class="btn btn--text ripple" type="button" data-copy>复制地址</button>
+              <button class="btn btn--text ripple" type="button" data-action="palette-cycle">换配色</button>
+              <a class="btn btn--text ripple" href="#top">回顶部</a>
+            </div>
+          </div>
         </div>
+      </div>
+
+      <div class="component-row">
+        <article class="mini-card reveal">
+          <p class="mini-card__label">SPLIT BUTTON</p>
+          <div class="split" data-menu>
+            <a class="btn btn--filled split__main ripple" href="https://xiezao1225.github.io/shenrentech.github.io/" target="_blank" rel="noopener">
+              打开新站
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg>
+            </a>
+            <button class="btn btn--filled split__toggle ripple" type="button" data-menu-btn aria-expanded="false" aria-controls="splitMenu" aria-label="更多打开方式">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+            </button>
+            <div class="menu" id="splitMenu" hidden>
+              <button type="button" data-copy><svg viewBox="0 0 24 24" aria-hidden="true" class="icon-stroke"><rect x="8" y="8" width="11" height="11" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>复制新地址</button>
+              <a href="https://github.com/Xiezao1225/shenrentech.github.io" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon-stroke"><path d="M4 12L12 4M5 4h7v7"/><path d="M8 5H5v14h14v-3"/></svg>新仓库</a>
+              <a href="https://xiezao1225.github.io/shenrentech.github.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon-stroke"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13 0 16M12 4c-2.5 2.5-2.5 13 0 16"/></svg>在新标签打开</a>
+            </div>
+          </div>
+          <p>一个主操作，一个下拉。M3 Expressive 里，它们是一组。</p>
+        </article>
+
+        <article class="mini-card load-card" id="loadCard">
+          <p class="mini-card__label">LOADING INDICATOR</p>
+          <div class="wavy-track" aria-hidden="true">
+            <svg viewBox="0 0 240 24" preserveAspectRatio="none"><path class="wavy-path" d="M0 12Q10 2 20 12T40 12T60 12T80 12T100 12T120 12T140 12T160 12T180 12T200 12T220 12T240 12"/></svg>
+            <svg viewBox="0 0 240 24" preserveAspectRatio="none"><path class="wavy-path" d="M0 12Q10 2 20 12T40 12T60 12T80 12T100 12T120 12T140 12T160 12T180 12T200 12T220 12T240 12"/></svg>
+          </div>
+          <p class="load-card__text" id="loadText" aria-live="polite">灵感加载中…</p>
+          <button class="btn btn--text ripple" id="loadBtn" type="button">
+            再来一次
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.4 6.5A5.6 5.6 0 1 0 13.6 10M13.6 3v3.7H10"/></svg>
+          </button>
+        </article>
+
+        <article class="mini-card reveal">
+          <p class="mini-card__label">ASSIST CHIPS</p>
+          <div class="chip-row">
+            <a class="chip chip--action" href="https://xiezao1225.github.io/shenrentech.github.io/" target="_blank" rel="noopener">打开新站 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></a>
+            <button class="chip chip--action" type="button" data-copy>复制地址 <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1.8"/><path d="M10.5 5.5V4A1.5 1.5 0 0 0 9 2.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5"/></svg></button>
+            <a class="chip chip--action" href="https://github.com/Xiezao1225/xiezao1225.github.io" target="_blank" rel="noopener">看源码 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></a>
+          </div>
+          <p>状态层、图标、点击回弹，都是真的。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="contact" id="contact">
+    <div class="contact__deco" aria-hidden="true">
+      <span class="contact__blob contact__blob--a"></span>
+      <span class="contact__blob contact__blob--b"></span>
+    </div>
+    <div class="shell contact__inner">
+      <div class="contact__main">
+        <p class="section-eyebrow section-eyebrow--on-color reveal"><span>04</span>联系 / CONTACT</p>
+        <h2 class="contact__title reveal">一起做点<br><span>怪东西。</span></h2>
+      </div>
+      <div class="contact__aside reveal">
+        <p>还有想法没落地？我在 GitHub。新站、旧账、没写完的实验，都从那儿开始。</p>
+        <div class="contact__actions">
+          <a class="btn btn--inverse ripple" href="https://github.com/Xiezao1225" target="_blank" rel="noopener">
+            GitHub
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg>
+          </a>
+          <a class="btn btn--on-color ripple" href="https://xiezao1225.github.io/shenrentech.github.io/" target="_blank" rel="noopener">
+            神人工业新站
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg>
+          </a>
+        </div>
+        <p class="contact__note">通常潜水，偶尔冒泡。Email 暂不公开，GitHub issue 最快。</p>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap site-footer__row">
-    <a class="brand" href="#hero">
-      <b>xiezao</b>
-      <span>SHENREN IND.</span>
-    </a>
-    <div class="site-footer__links">
-      <a href="https://xiezao1225.github.io/shenrentech.github.io/" target="_blank" rel="noopener">新站</a>
-      <a href="https://github.com/Xiezao1225/shenrentech.github.io" target="_blank" rel="noopener">仓库</a>
-      <a href="#hero">回到顶部</a>
+<footer class="footer">
+  <div class="shell footer__row">
+    <div class="footer__brand">
+      <a class="brand" href="#top" aria-label="xiezao，回到顶部">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40">
+            <path d="M20 4c6 0 12 4 13 10s-2 12-7 15-12 3-16-2S5 17 8 12s7-8 12-8Z" fill="currentColor"/>
+            <circle cx="16.4" cy="18" r="1.6" fill="var(--primary-container)"/>
+            <circle cx="23.6" cy="18" r="1.6" fill="var(--primary-container)"/>
+            <path d="M16 23.2c1.6 2 6.4 2 8 0" fill="none" stroke="var(--primary-container)" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand__text"><strong>xiezao</strong><small>独立开发者</small></span>
+      </a>
+      <p>写前端、做界面、折腾小工具。<br>神人工业已迁至新仓库。</p>
     </div>
-    <small>© 2026 xiezao · 神人工业</small>
+
+    <nav class="footer__nav" aria-label="页脚导航">
+      <a href="#about">关于</a>
+      <a href="#work">作品</a>
+      <a href="#lab">实验室</a>
+      <a href="#contact">联系</a>
+      <a href="https://github.com/Xiezao1225" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+
+    <div class="footer__meta">
+      <span>© 2026 xiezao</span>
+      <span>手写 HTML / CSS / JS</span>
+      <span>M3 Expressive 风格练习 · 非 Google 官方</span>
+    </div>
   </div>
 </footer>
 
-<!-- Lucian UX/UI Prompt #435 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#435 -->
-<div class="ux u435" id="toasts">
-  <section class="u435-rg" aria-label="通知"></section>
+<noscript>
+  <p class="noscript">这个页面的形状、配色和实验室需要 JavaScript；其余内容可以直接读。</p>
+</noscript>
+
+<div class="snackbar" id="snackbar" role="status" aria-live="polite">
+  <span class="snackbar__text" id="snackText"></span>
+  <a class="snackbar__action" id="snackAction" href="#" hidden>打开</a>
+  <button class="snackbar__close" id="snackClose" type="button" aria-label="关闭提示">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+  </button>
 </div>
 
-<script src="assets/lucian/073.js"></script>
-<script src="assets/lucian/226.js"></script>
-<script src="assets/lucian/229.js"></script>
-<script src="assets/lucian/245.js"></script>
-<script src="assets/lucian/435.js"></script>
-<script src="assets/lucian/447.js"></script>
-<script src="assets/js/site.js"></script>
+<dialog class="sheet" id="mobileMenu" aria-label="站点菜单">
+  <div class="sheet__inner">
+    <div class="sheet__grab" aria-hidden="true"></div>
+    <div class="sheet__head">
+      <span class="sheet__title">菜单</span>
+      <button class="icon-btn" type="button" data-close aria-label="关闭菜单">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-stroke"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <nav class="sheet__nav" aria-label="移动端导航">
+      <a href="#about" data-close>关于 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
+      <a href="#work" data-close>作品 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
+      <a href="#lab" data-close>实验室 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
+      <a href="#contact" data-close>联系 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
+    </nav>
+    <div class="sheet__section">
+      <p class="sheet__label">配色</p>
+      <div class="swatch-row" role="group" aria-label="选择配色">
+        <button class="swatch-btn" type="button" data-palette="lime" aria-pressed="true" aria-label="青柠配色"><span style="background:#C7F17A"></span><span style="background:#4A6600"></span><span style="background:#FFDEA6"></span></button>
+        <button class="swatch-btn" type="button" data-palette="iris" aria-pressed="false" aria-label="鸢尾配色"><span style="background:#EADDFF"></span><span style="background:#6750A4"></span><span style="background:#FFD8E4"></span></button>
+        <button class="swatch-btn" type="button" data-palette="coral" aria-pressed="false" aria-label="珊瑚配色"><span style="background:#FFD9E6"></span><span style="background:#B0005C"></span><span style="background:#FFDCC1"></span></button>
+      </div>
+    </div>
+    <div class="sheet__row">
+      <span>主题</span>
+      <button class="btn btn--outlined" type="button" data-theme-toggle><span data-theme-label>切换到深色</span></button>
+    </div>
+    <a class="btn btn--filled sheet__cta" href="https://xiezao1225.github.io/shenrentech.github.io/" target="_blank" rel="noopener">
+      打开神人工业新站
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg>
+    </a>
+  </div>
+</dialog>
+
+<script src="assets/js/site.js" defer></script>
 </body>
 </html>
